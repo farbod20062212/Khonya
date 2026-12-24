@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="anchor" content="ارشیا گودرزی">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>خنیا موزیک | Khonya Music</title>
+    <!-- فونت وزیرمتن از Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons برای آیکون‌های مدرن و مینیمال -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        khonya: {
+                            bg: '#09090e',
+                            surface: '#12121c',
+                            card: '#1a1a28',
+                            hover: '#242438',
+                            primary: '#8b5cf6',     // بنفش سلطنتی
+                            primaryHover: '#7c3aed',
+                            accent: '#06b6d4',      // فیروزه‌ای مدرن
+                            gold: '#f59e0b',        // طلایی
+                            border: 'rgba(255, 255, 255, 0.08)'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #09090e;
+            color: #f8fafc;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        body[data-theme="retro"] {
+            background: #100820;
+            color: #f4eaff;
+        }
+        body[data-theme="retro"] #main-app main,
+        body[data-theme="retro"] #player-bar {
+            background-image: linear-gradient(135deg, rgba(20, 10, 38, .98), rgba(34, 8, 48, .94));
+            border-color: rgba(255, 54, 199, .3);
+        }
+        body[data-theme="retro"] .bg-khonya-primary { background-color: #ff36c7 !important; }
+        body[data-theme="retro"] .text-khonya-primary { color: #ff72d5 !important; }
+        body[data-theme="retro"] .text-khonya-accent { color: #5ef7ff !important; }
+        body[data-theme="retro"] .glass { border-color: rgba(255, 54, 199, .24); }
+        body[data-theme="classic"] {
+            background: #111827;
+            color: #e5f0ff;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+        body[data-theme="classic"] * { font-family: Tahoma, Arial, sans-serif; }
+        body[data-theme="classic"] .bg-khonya-primary { background-color: #3b82f6 !important; }
+        body[data-theme="classic"] .text-khonya-primary { color: #93c5fd !important; }
+        body[data-theme="classic"] .text-khonya-accent { color: #67e8f9 !important; }
+        body[data-theme="classic"] .glass,
+        body[data-theme="classic"] .glass-strong { border-radius: 8px; }
+        body[data-theme="y2k"] {
+            background: #101629;
+            color: #f7fbff;
+        }
+        body[data-theme="y2k"] .bg-khonya-primary {
+            background-image: linear-gradient(135deg, #7dd3fc, #8b5cf6 55%, #ec4899) !important;
+        }
+        body[data-theme="y2k"] .text-khonya-primary { color: #f0abfc !important; }
+        body[data-theme="y2k"] .glass,
+        body[data-theme="y2k"] .glass-strong {
+            border-color: rgba(190, 220, 255, .3);
+            box-shadow: inset 0 1px rgba(255,255,255,.12);
+        }
+
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.6);
+        }
+
+        /* افکت گلس‌مورفیسم */
+        .glass {
+            background: rgba(18, 18, 28, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-strong {
+            background: rgba(12, 12, 20, 0.92);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* اسلایدر سفارشی Seek Bar و Volume */
+        input[type="range"].khonya-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.15);
+            height: 5px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+            transition: height 0.15s ease;
+        }
+        input[type="range"].khonya-range:hover {
+            height: 7px;
+        }
+        input[type="range"].khonya-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].khonya-range:hover::-webkit-slider-thumb {
+            transform: scale(1.2);
+            background: #8b5cf6;
+        }
+
+        /* انیمیشن اکولایزر در حال پخش */
+        @keyframes eqBar {
+            0%, 100% { height: 25%; }
+            50% { height: 100%; }
+        }
+        .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+        .eq-bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+        .eq-bar-3 { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+
+        /* انیمیشن متن آهنگ هماهنگ */
+        .lyric-line {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.4;
+            transform: scale(0.97);
+        }
+        .lyric-line.active {
+            opacity: 1;
+            transform: scale(1.03);
+            color: #ffffff;
+            text-shadow: 0 0 24px rgba(139, 92, 246, 0.75);
+        }
+
+        #content-scroll-area {
+            scroll-behavior: smooth;
+        }
+
+        #home-tracks-grid > div {
+            transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+        }
+
+        #home-tracks-grid > div:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.35);
+        }
+
+        @keyframes livePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35); }
+            50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+        }
+
+        #live-status-dot {
+            animation: livePulse 2s ease-in-out infinite;
+        }
+
+        .toast-enter {
+            animation: toastIn 240ms ease-out;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid rgba(139, 92, 246, 0.75);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 767px) {
+            #main-app {
+                height: calc(100vh - 148px) !important;
+            }
+
+            #content-scroll-area {
+                padding-bottom: 32px;
+            }
+
+            #player-bar {
+                height: 84px !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between relative">
+
+    <!-- سیستم اعلان سفارشی (Toast Notification) بدون استفاده از alert() -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-md pointer-events-none"></div>
+
+    <!-- =====================================================================
+         بخش ۱: صفحه احراز هویت (ورود، ثبت‌نام، ورود با گوگل و ورود مدیران)
+         ===================================================================== -->
+    <div id="auth-screen" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="auth-title" onclick="if(event.target === this) closeAuthModal()">
+        <!-- پس‌زمینه گرافیکی -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-32 -right-32 w-96 h-96 bg-khonya-primary/20 rounded-full blur-[120px]"></div>
+            <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-khonya-accent/20 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="glass w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-6 sm:p-8 relative z-10 shadow-2xl border border-white/10 my-auto">
+            <div class="flex justify-end -mt-2 -ml-2">
+                <button type="button" onclick="closeAuthModal()" aria-label="بستن" class="w-9 h-9 rounded-full hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+            <!-- لوگو و عنوان -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-khonya-primary to-khonya-accent flex items-center justify-center shadow-lg shadow-khonya-primary/30 mb-3">
+                    <i class="ph-fill ph-vinyl-record text-4xl text-white animate-spin" style="animation-duration: 8s;"></i>
+                </div>
+                <h1 id="auth-title" class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-l from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+                    خنیا موزیک
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">با ورود، پخش کامل، پلی‌لیست‌های شخصی و ذخیره تنظیمات را باز کنید. مهمان‌ها برای هر قطعه ۲۰ ثانیه پیش‌نمایش دارند.</p>
+            </div>
+
+            <!-- تب‌های انتخاب حالت احراز هویت -->
+            <div class="grid grid-cols-3 gap-1.5 bg-black/40 p-1.5 rounded-2xl mb-6 border border-white/5">
+                <button onclick="switchAuthTab('login')" id="tab-login" class="auth-tab-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-khonya-primary text-white shadow">
+                    ورود کاربر
+                </button>
+                <button onclick="switchAuthTab('signup')" id="tab-signup" class="auth-tab-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+                    ثبت‌نام
+                </button>
+                <button onclick="switchAuthTab('admin')" id="tab-admin" class="auth-tab-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-amber-400/80 hover:text-amber-300 flex items-center justify-center gap-1">
+                    <i class="ph-fill ph-shield-check"></i>
+                    <span>مدیریت</span>
+                </button>
+            </div>
+
+            <!-- فرم ورود کاربر -->
+            <form id="form-login" onsubmit="handleUserLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">نام کاربری یا ایمیل</label>
+                    <div class="relative">
+                        <i class="ph ph-envelope-simple absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="text" id="login-identifier" required placeholder="example@khonya.ir"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-khonya-primary transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">رمز عبور</label>
+                    <div class="relative">
+                        <i class="ph ph-lock-key absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="password" id="login-password" required placeholder="••••••••"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-khonya-primary transition">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-khonya-primary to-purple-600 hover:from-khonya-primaryHover hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-khonya-primary/25 transition transform active:scale-[0.98]">
+                    ورود به حساب خنیا
+                </button>
+
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-white/10"></div>
+                    <span class="flex-shrink mx-3 text-xs text-slate-500">یا</span>
+                    <div class="flex-grow border-t border-white/10"></div>
+                </div>
+
+                <button type="button" onclick="showToast('ورود با گوگل هنوز پیکربندی نشده است.', 'warning')" class="w-full py-3 px-4 rounded-xl bg-white/70 text-slate-600 font-bold text-sm flex items-center justify-center gap-3 transition shadow">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span>ورود با گوگل (به‌زودی)</span>
+                </button>
+            </form>
+
+            <!-- فرم ثبت‌نام کاربر -->
+            <form id="form-signup" onsubmit="handleUserSignup(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">نام و نام خانوادگی</label>
+                    <div class="relative">
+                        <i class="ph ph-user absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="text" id="signup-name" required placeholder="نام و نام خانوادگی"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-khonya-primary transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">نام کاربری سایت</label>
+                    <div class="relative">
+                        <i class="ph ph-at absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="text" id="signup-username" required minlength="3" maxlength="30" autocomplete="username" placeholder="نام کاربری دلخواه"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-khonya-primary transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">ایمیل</label>
+                    <div class="relative">
+                        <i class="ph ph-envelope-simple absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="email" id="signup-email" required placeholder="sara@example.com"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-khonya-primary transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">رمز عبور</label>
+                    <div class="relative">
+                        <i class="ph ph-lock-key absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="password" id="signup-password" required minlength="8" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-khonya-primary transition">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-khonya-accent to-teal-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-khonya-accent/25 transition transform active:scale-[0.98]">
+                    ساخت حساب کاربری جدید
+                </button>
+
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-white/10"></div>
+                    <span class="flex-shrink mx-3 text-xs text-slate-500">یا</span>
+                    <div class="flex-grow border-t border-white/10"></div>
+                </div>
+
+                <button type="button" onclick="showToast('ثبت‌نام با گوگل هنوز پیکربندی نشده است.', 'warning')" class="w-full py-3 px-4 rounded-xl bg-white/70 text-slate-600 font-bold text-sm flex items-center justify-center gap-3 transition shadow">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span>ثبت‌نام با گوگل (به‌زودی)</span>
+                </button>
+            </form>
+
+            <!-- فرم ورود مدیران سیستم -->
+            <form id="form-admin" onsubmit="handleAdminLogin(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">نام مدیر</label>
+                    <input type="text" id="admin-name-input" required value=""
+                        class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-amber-400 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">کلید امنیتی مدیریت</label>
+                    <div class="relative">
+                        <i class="ph ph-key absolute right-3.5 top-1/2 -translate-y-1/2 text-amber-400 text-lg"></i>
+                        <input type="password" id="admin-pass-input" required placeholder="رمز عبور مدیر را وارد کنید"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-600 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/25 transition transform active:scale-[0.98]">
+                    ورود به پنل مدیریت
+                </button>
+            </form>
+            <button type="button" onclick="closeAuthModal()" class="w-full mt-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-bold transition">
+                ادامه به‌عنوان مهمان
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         بخش ۲: فضای اصلی اپلیکیشن (دسکتاپ، تبلت و موبایل)
+         ===================================================================== -->
+    <div id="main-app" class="flex-1 flex overflow-hidden h-[calc(100vh-88px)] md:h-[calc(100vh-92px)]">
+        
+        <!-- نوار کناری دسکتاپ (Sidebar) -->
+        <aside class="hidden md:flex flex-col w-64 lg:w-72 bg-khonya-surface border-l border-khonya-border p-4 gap-4 shrink-0">
+            <!-- برند -->
+            <div class="flex items-center justify-between px-2 py-1">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-khonya-primary to-khonya-accent flex items-center justify-center shadow-lg shadow-khonya-primary/20">
+                        <i class="ph-fill ph-vinyl-record text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-black text-lg tracking-tight block leading-none">خنیا موزیک</span>
+                        <span class="text-[10px] text-khonya-accent font-medium">KHONYA STREAM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منوی اصلی ناوبری -->
+            <nav class="space-y-1 bg-khonya-card/60 p-2 rounded-2xl border border-white/5">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition bg-khonya-primary/20 text-white">
+                    <i class="ph-fill ph-house text-xl text-khonya-primary"></i>
+                    <span>خانه</span>
+                </button>
+                <button onclick="navigateTo('search')" data-nav="search" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white hover:bg-white/5 transition">
+                    <i class="ph ph-magnifying-glass text-xl"></i>
+                    <span>جستجو</span>
+                </button>
+                <button onclick="navigateTo('library')" data-nav="library" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white hover:bg-white/5 transition">
+                    <i class="ph ph-books text-xl"></i>
+                    <span>کتابخانه من</span>
+                </button>
+                <button onclick="window.location.href='Artistspage.html'" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white hover:bg-white/5 transition">
+                    <i class="ph ph-users-three text-xl"></i>
+                    <span>هنرمندان</span>
+                </button>
+                <button onclick="navigateTo('admin')" data-nav="admin" id="sidebar-admin-btn" class="nav-item hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-amber-400 hover:bg-amber-500/10 transition">
+                    <i class="ph-fill ph-shield-star text-xl"></i>
+                    <span>پنل مدیریت</span>
+                </button>
+            </nav>
+
+            <!-- بخش پلی‌لیست‌ها در سایدبار -->
+            <div class="flex-1 bg-khonya-card/40 rounded-2xl border border-white/5 p-3 flex flex-col overflow-hidden">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                        <i class="ph-fill ph-playlist text-base text-khonya-primary"></i>
+                        پلی‌لیست‌های شما
+                    </span>
+                    <button onclick="openCreatePlaylistModal()" title="ساخت پلی‌لیست جدید" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-khonya-primary hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="ph ph-plus text-base"></i>
+                    </button>
+                </div>
+
+                <!-- لیست پلی‌لیست‌ها -->
+                <div id="sidebar-playlists" class="flex-1 overflow-y-auto space-y-1.5 pr-0.5">
+                    <!-- با جاوااسکریپت پر می‌شود -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- محتوای اصلی قابل اسکرول -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-gradient-to-b from-[#161329] via-khonya-bg to-khonya-bg relative">
+            
+            <!-- هدر بالایی (Top Bar) -->
+            <header class="h-16 px-4 md:px-8 flex items-center justify-between border-b border-white/5 shrink-0 glass z-20">
+                <div class="flex items-center gap-3">
+                    <!-- لوگو در موبایل -->
+                    <div class="md:hidden w-9 h-9 rounded-xl bg-gradient-to-tr from-khonya-primary to-khonya-accent flex items-center justify-center">
+                        <i class="ph-fill ph-vinyl-record text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-white">خانه</h2>
+                        <div id="live-status" class="mt-0.5 flex items-center gap-1.5 text-[9px] text-emerald-400">
+                            <span id="live-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span id="live-status-text">همگام‌سازی زنده</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- پروفایل کاربر و دکمه خروج -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <select id="theme-switcher" onchange="setTheme(this.value)" aria-label="تغییر پوسته" class="max-w-[108px] bg-white/5 border border-white/10 rounded-xl px-2 py-2 text-[10px] sm:text-xs text-slate-200">
+                        <option value="dark">تیره</option>
+                        <option value="retro">رترو ۸۰</option>
+                        <option value="classic">کلاسیک ۹۰</option>
+                        <option value="y2k">Y2K</option>
+                    </select>
+                    <button onclick="navigateTo('admin')" id="header-admin-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/30 transition">
+                        <i class="ph-fill ph-shield-check"></i>
+                        <span class="hidden sm:inline">پنل مدیر</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full py-1 px-2.5 sm:px-3">
+                        <div id="user-avatar" class="w-7 h-7 rounded-full bg-gradient-to-tr from-khonya-primary to-khonya-accent flex items-center justify-center text-xs font-black text-white">
+                            ک
+                        </div>
+                        <div class="text-right">
+                            <div id="user-display-name" class="text-xs font-bold text-white leading-tight max-w-[90px] sm:max-w-[140px] truncate">کاربر</div>
+                            <div id="user-role-label" class="text-[10px] text-slate-400 leading-none">شنونده</div>
+                        </div>
+                    </div>
+
+                    <button id="guest-login-button" onclick="openAuthModal()" class="px-3 py-2 rounded-xl bg-khonya-primary text-white text-[10px] sm:text-xs font-bold">ورود</button>
+                    <button id="logout-button" onclick="logoutUser()" title="خروج از حساب" class="hidden p-2 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-400 transition">
+                        <i class="ph ph-sign-out text-lg"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- کانتینر صفحات پویا -->
+            <div id="content-scroll-area" class="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-10 space-y-8">
+                
+                <!-- ==================== نمای خانه (HOME VIEW) ==================== -->
+                <section id="view-home" class="space-y-8">
+                    <!-- بنر خوش‌آمدگویی -->
+                    <div class="relative rounded-3xl overflow-hidden p-6 sm:p-8 bg-gradient-to-l from-khonya-primary/40 via-purple-900/30 to-khonya-surface border border-white/10">
+                        <div class="relative z-10 max-w-xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-khonya-accent text-xs font-bold mb-3">
+                                <i class="ph-fill ph-sparkle"></i>
+                                <span id="greeting-time">خوش آمدید</span>
+                            </span>
+                            <h1 class="text-2xl sm:text-3xl font-black text-white mb-2 leading-snug">
+                                دنیای بی‌مرز موسیقی در <span class="text-khonya-primary">خنیا موزیک</span>
+                            </h1>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                                گوش دادن به قطعات منتخب با کیفیت بالا، متن هماهنگ آهنگ‌ها، کراس‌فید هوشمند و مدیریت کامل پلی‌لیست‌های شخصی.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-3 py-2.5 rounded-full bg-white/10 text-slate-200 text-[10px] sm:text-xs font-bold">پیش‌نمایش مهمان · ۲۰ ثانیه</span>
+                                <button onclick="playAllTracks()" class="px-5 py-2.5 rounded-full bg-khonya-primary hover:bg-khonya-primaryHover text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-khonya-primary/30 transition transform active:scale-95">
+                                    <i class="ph-fill ph-play text-base"></i>
+                                    <span>پخش همه آهنگ‌ها</span>
+                                </button>
+                                <button onclick="openCreatePlaylistModal()" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                                    <i class="ph ph-plus-circle text-base"></i>
+                                    <span>ساخت پلی‌لیست</span>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph-fill ph-music-notes text-[160px] text-white/5 absolute -left-6 -bottom-8 pointer-events-none"></i>
+                    </div>
+
+                    <!-- دسترسی سریع (Liked Songs و پلی‌لیست‌ها) -->
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold mb-4 flex items-center gap-2">
+                            <i class="ph-fill ph-lightning text-khonya-gold"></i>
+                            <span>دسترسی سریع</span>
+                        </h3>
+                        <div id="quick-access-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <!-- با جاوااسکریپت پر می‌شود -->
+                        </div>
+                    </div>
+
+                    <section class="glass rounded-3xl p-5 space-y-4">
+                        <div>
+                            <h3 class="text-base font-extrabold flex items-center gap-2"><i class="ph-fill ph-radio text-khonya-accent"></i>رادیوی حال‌وهوا</h3>
+                            <p class="text-xs text-slate-400 mt-1">حال‌وهوای شنیداری‌ات را تنظیم کن تا صفی متناسب ساخته شود.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <label class="text-xs text-slate-300">انرژی <input id="mood-energy" type="range" min="0" max="1" step="0.05" value="0.5" class="khonya-range w-full mt-2"></label>
+                            <label class="text-xs text-slate-300">تاریکی / آرامش <input id="mood-darkness" type="range" min="0" max="1" step="0.05" value="0.5" class="khonya-range w-full mt-2"></label>
+                            <label class="text-xs text-slate-300">تمپو <input id="mood-tempo" type="range" min="60" max="200" step="5" value="120" class="khonya-range w-full mt-2"></label>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <label class="text-xs text-slate-300 flex items-center gap-2">نوع قطعه
+                                <select id="mood-vocal-mode" class="bg-white/5 border border-white/10 rounded-lg px-2 py-1">
+                                    <option value="all">بی‌کلام و باکلام</option>
+                                    <option value="instrumental">فقط بی‌کلام</option>
+                                    <option value="vocal">فقط باکلام</option>
+                                </select>
+                            </label>
+                            <button onclick="generateMoodRadio()" class="px-4 py-2 rounded-xl bg-khonya-primary text-white text-xs font-bold">ساخت رادیو</button>
+                        </div>
+                    </section>
+
+                    <section class="space-y-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold">کشف مستقل و داستانی</h3>
+                            <p class="text-xs text-slate-400 mt-1">میکس‌های زنده از کاتالوگ فعلی؛ آهنگ‌ها با برچسب مستقل در بخش زیر برجسته می‌شوند.</p>
+                        </div>
+                        <div id="story-radio-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                        <div id="independent-tracks" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                    </section>
+
+                    <!-- آهنگ‌های موجود در سیستم -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                                <i class="ph-fill ph-disc text-khonya-accent"></i>
+                                <span>قطعات موسیقی</span>
+                            </h3>
+                            <span id="total-tracks-badge" class="text-xs text-slate-400 bg-white/5 px-3 py-1 rounded-full">۰ قطعه</span>
+                        </div>
+                        <div id="home-tracks-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                            <!-- کارت‌های آهنگ اینجا رندر می‌شوند -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== نمای جستجو (SEARCH VIEW) ==================== -->
+                <section id="view-search" class="hidden space-y-6">
+                    <div class="max-w-2xl">
+                        <div class="relative">
+                            <i class="ph ph-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
+                            <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="جستجوی نام آهنگ، هنرمند یا آلبوم..."
+                                class="w-full bg-khonya-card border border-white/10 rounded-2xl py-3.5 pr-12 pl-4 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-khonya-primary shadow-lg">
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-slate-300 mb-4">نتایج جستجو</h3>
+                        <div id="search-results-list" class="space-y-2">
+                            <!-- نتایج جستجو -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== نمای کتابخانه (LIBRARY VIEW) ==================== -->
+                <section id="view-library" class="hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-extrabold">کتابخانه و پلی‌لیست‌های من</h3>
+                        <button onclick="openCreatePlaylistModal()" class="px-4 py-2 rounded-xl bg-khonya-primary hover:bg-khonya-primaryHover text-white text-xs font-bold flex items-center gap-1.5">
+                            <i class="ph ph-plus"></i>
+                            <span>پلی‌لیست جدید</span>
+                        </button>
+                    </div>
+
+                    <div id="library-content" class="space-y-6">
+                        <!-- نمایش آهنگ‌های مورد علاقه و پلی‌لیست‌ها -->
+                    </div>
+                </section>
+
+                <!-- ==================== نمای جزئیات پلی‌لیست (PLAYLIST DETAIL) ==================== -->
+                <section id="view-playlist-detail" class="hidden space-y-6">
+                    <div id="playlist-detail-header" class="flex flex-col sm:flex-row items-center sm:items-end gap-5 p-6 rounded-3xl bg-gradient-to-t from-khonya-surface to-khonya-primary/20 border border-white/10">
+                        <!-- هدر پلی‌لیست -->
+                    </div>
+                    <div id="playlist-detail-tracks" class="space-y-2">
+                        <!-- لیست آهنگ‌های پلی‌لیست -->
+                    </div>
+                </section>
+
+                <!-- ==================== پنل مدیریت (ADMIN PANEL VIEW) ==================== -->
+                <section id="view-admin" class="hidden space-y-8">
+                    <!-- کارت‌های آمار -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="glass rounded-2xl p-5 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400">کل آهنگ‌های منتشر شده</p>
+                                <h4 id="stat-tracks" class="text-2xl font-black text-white mt-1">0</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-khonya-primary/20 text-khonya-primary flex items-center justify-center text-2xl">
+                                <i class="ph-fill ph-music-notes"></i>
+                            </div>
+                        </div>
+                        <div class="glass rounded-2xl p-5 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400">آگهی‌های صوتی فعال</p>
+                                <h4 id="stat-ads" class="text-2xl font-black text-amber-400 mt-1">0</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl">
+                                <i class="ph-fill ph-megaphone"></i>
+                            </div>
+                        </div>
+                        <div class="glass rounded-2xl p-5 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400">کاربران ثبت‌نام شده</p>
+                                <h4 id="stat-users" class="text-2xl font-black text-khonya-accent mt-1">0</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-khonya-accent/20 text-khonya-accent flex items-center justify-center text-2xl">
+                                <i class="ph-fill ph-users"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- فرم آپلود آهنگ جدید -->
+                        <div class="glass rounded-3xl p-6 space-y-4">
+                            <h3 class="text-base font-extrabold flex items-center gap-2 text-white border-b border-white/10 pb-3">
+                                <i class="ph-fill ph-upload-simple text-khonya-primary text-xl"></i>
+                                <span>آپلود و انتشار آهنگ جدید</span>
+                            </h3>
+                            <form onsubmit="handleAdminUploadTrack(event)" class="space-y-3.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1">نام آهنگ *</label>
+                                        <input type="text" id="track-title" required placeholder="نام آهنگ" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-khonya-primary">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1">نام هنرمند *</label>
+                                        <input type="text" id="track-artist" required placeholder="نام هنرمند" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-khonya-primary">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1">نام آلبوم</label>
+                                        <input type="text" id="track-album" placeholder="تک‌آهنگ" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-khonya-primary">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1">لینک تصویر کاور (اختیاری)</label>
+                                        <input type="url" id="track-cover" placeholder="https://..." class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-khonya-primary" dir="ltr">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-300 mb-1">فایل صوتی (MP3 / AAC / WAV / OGG / FLAC؛ حداکثر ۵۰ مگابایت)</label>
+                                    <input type="file" id="track-audio-file" accept="audio/*,.flac" class="w-full text-xs text-slate-400 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-khonya-primary/20 file:text-khonya-primary hover:file:bg-khonya-primary/30 cursor-pointer bg-white/5 rounded-xl p-1.5 border border-white/10">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="text-xs text-slate-300">سبک
+                                        <input id="track-genre" maxlength="80" placeholder="سبک موسیقی" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white">
+                                    </label>
+                                    <label class="text-xs text-slate-300">تمپو (BPM)
+                                        <input id="track-tempo" type="number" min="20" max="300" value="120" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white">
+                                    </label>
+                                    <label class="text-xs text-slate-300">بیت‌ریت (bps)
+                                        <input id="track-bitrate" type="number" min="8000" max="1000000" placeholder="اختیاری" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white">
+                                    </label>
+                                    <label class="text-xs text-slate-300">نرخ نمونه‌برداری (Hz)
+                                        <input id="track-sample-rate" type="number" min="8000" max="768000" placeholder="اختیاری" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white">
+                                    </label>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="text-xs text-slate-300">انرژی
+                                        <input id="track-energy" type="range" min="0" max="1" step="0.05" value="0.5" class="khonya-range w-full mt-2">
+                                    </label>
+                                    <label class="text-xs text-slate-300">تاریکی / آرامش
+                                        <input id="track-darkness" type="range" min="0" max="1" step="0.05" value="0.5" class="khonya-range w-full mt-2">
+                                    </label>
+                                </div>
+                                <div class="flex gap-4 text-xs text-slate-300">
+                                    <label class="flex items-center gap-2"><input id="track-instrumental" type="checkbox" class="accent-violet-500"> بی‌کلام</label>
+                                    <label class="flex items-center gap-2"><input id="track-independent" type="checkbox" class="accent-violet-500"> مستقل / زیرزمینی</label>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-300 mb-1">متن آهنگ (Lyrics - هر خط در یک سطر)</label>
+                                    <textarea id="track-lyrics" rows="3" placeholder="در این شب آرام و مهتابی&#10;صدای تو می‌پیچد در جانم..." class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-khonya-primary"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-300 mb-1">نشانگرهای زمانی (هر خط: ثانیه|برچسب)</label>
+                                    <textarea id="track-markers" rows="2" placeholder="0|آغاز&#10;42|اوج" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-khonya-primary hover:bg-khonya-primaryHover text-white font-bold text-sm shadow-lg transition">
+                                    انتشار قطعه در خنیا موزیک
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- فرم آپلود و تنظیمات آگهی‌های صوتی -->
+                        <div class="glass rounded-3xl p-6 space-y-4">
+                            <h3 class="text-base font-extrabold flex items-center gap-2 text-white border-b border-white/10 pb-3">
+                                <i class="ph-fill ph-broadcast text-amber-400 text-xl"></i>
+                                <span>مدیریت و آپلود آگهی‌های بین آهنگ</span>
+                            </h3>
+
+                            <!-- تنظیم فاصله پخش آگهی -->
+                            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-amber-300 block">فاصله پخش تصادفی آگهی</span>
+                                    <span class="text-[11px] text-slate-400">بعد از پخش چند آهنگ، یک آگهی رندوم پخش شود؟</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="ad-frequency-input" min="1" max="20" value="2" onchange="updateAdFrequency(this.value)"
+                                        class="w-16 bg-black/50 border border-amber-500/40 rounded-xl py-1.5 px-2.5 text-center text-sm font-bold text-amber-300 focus:outline-none">
+                                    <span class="text-xs text-slate-300">آهنگ</span>
+                                </div>
+                            </div>
+
+                            <form onsubmit="handleAdminUploadAd(event)" class="space-y-3.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1">عنوان آگهی تبلیغاتی *</label>
+                                        <input type="text" id="ad-title" required placeholder="عنوان آگهی" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1">نام اسپانسر *</label>
+                                        <input type="text" id="ad-sponsor" required placeholder="نام اسپانسر" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-300 mb-1">فایل صوتی آگهی (اختیاری - در صورت خالی بودن زنگ تبلیغاتی پخش می‌شود)</label>
+                                    <input type="file" id="ad-audio-file" accept="audio/*" class="w-full text-xs text-slate-400 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 cursor-pointer bg-white/5 rounded-xl p-1.5 border border-white/10">
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg transition">
+                                    افزودن آگهی به چرخه پخش
+                                </button>
+                            </form>
+
+                            <!-- لیست آگهی‌های ثبت شده -->
+                            <div class="pt-2">
+                                <h4 class="text-xs font-bold text-slate-400 mb-2">لیست آگهی‌های فعال:</h4>
+                                <div id="admin-ads-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+                                    <!-- لیست آگهی‌ها -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- جدول مدیریت آهنگ‌ها و کاربران -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="glass rounded-3xl p-6">
+                            <h3 class="text-sm font-extrabold mb-3 text-white">مدیریت آهنگ‌های آپلود شده</h3>
+                            <div id="admin-tracks-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                        </div>
+                        <div class="glass rounded-3xl p-6">
+                            <h3 class="text-sm font-extrabold mb-3 text-white">لیست کاربران ثبت‌نام شده در سیستم</h3>
+                            <div id="admin-users-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         بخش ۳: منوی ناوبری پایینی مخصوص موبایل و تبلت (Mobile Bottom Nav)
+         ===================================================================== -->
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-[84px] inset-x-0 h-14 glass-strong border-t border-white/10 z-30 flex items-center justify-around px-2">
+        <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-item flex flex-col items-center justify-center text-khonya-primary text-xs font-bold gap-0.5">
+            <i class="ph-fill ph-house text-xl"></i>
+            <span class="text-[10px]">خانه</span>
+        </button>
+        <button onclick="navigateTo('search')" data-nav="search" class="mobile-nav-item flex flex-col items-center justify-center text-slate-400 text-xs font-bold gap-0.5">
+            <i class="ph ph-magnifying-glass text-xl"></i>
+            <span class="text-[10px]">جستجو</span>
+        </button>
+        <button onclick="navigateTo('library')" data-nav="library" class="mobile-nav-item flex flex-col items-center justify-center text-slate-400 text-xs font-bold gap-0.5">
+            <i class="ph ph-books text-xl"></i>
+            <span class="text-[10px]">کتابخانه</span>
+        </button>
+        <button onclick="navigateTo('admin')" data-nav="admin" id="mobile-admin-btn" class="mobile-nav-item hidden flex flex-col items-center justify-center text-amber-400 text-xs font-bold gap-0.5">
+            <i class="ph-fill ph-shield-star text-xl"></i>
+            <span class="text-[10px]">مدیریت</span>
+        </button>
+    </nav>
+
+    <!-- =====================================================================
+         بخش ۴: موزیک پلیر پیشرفته پایین صفحه (Persistent Audio Player)
+         ===================================================================== -->
+    <footer id="player-bar" class="fixed bottom-0 inset-x-0 h-[84px] md:h-[92px] glass-strong z-40 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        
+        <!-- سمت راست: اطلاعات قطعه در حال پخش + نشانگر آگهی -->
+        <div class="flex items-center gap-3 w-[45%] sm:w-[30%] min-w-0">
+            <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-khonya-card shrink-0 shadow-lg border border-white/10 group cursor-pointer" onclick="toggleLyricsModal()">
+                <img id="player-cover" src="https://placehold.co/200x200/1a1a28/8b5cf6?text=Khonya" alt="Cover" class="w-full h-full object-cover">
+                <div id="player-eq-overlay" class="hidden absolute inset-0 bg-black/50 flex items-end justify-center gap-1 p-3">
+                    <span class="w-1 bg-khonya-accent rounded-full eq-bar-1"></span>
+                    <span class="w-1 bg-khonya-primary rounded-full eq-bar-2"></span>
+                    <span class="w-1 bg-khonya-accent rounded-full eq-bar-3"></span>
+                </div>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                    <span id="ad-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-black text-[9px] shrink-0">آگهی</span>
+                    <h4 id="player-title" class="text-xs sm:text-sm font-bold text-white truncate">قطعه ای انتخاب نشده</h4>
+                </div>
+                <p id="player-artist" class="text-[11px] sm:text-xs text-slate-400 truncate mt-0.5">خنیا موزیک</p>
+            </div>
+            <button id="player-like-btn" onclick="toggleLikeCurrentTrack()" class="hidden sm:flex p-2 rounded-full text-slate-400 hover:text-pink-500 transition">
+                <i class="ph ph-heart text-lg"></i>
+            </button>
+        </div>
+
+        <!-- وسط: کنترل‌های پخش و Seek Bar -->
+        <div class="flex flex-col items-center justify-center flex-1 max-w-xl">
+            <!-- دکمه‌های کنترل -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <button id="btn-shuffle" onclick="toggleShuffle()" title="پخش تصادفی (Shuffle)" class="hidden sm:flex text-slate-400 hover:text-white transition">
+                    <i class="ph ph-shuffle text-lg"></i>
+                </button>
+                <button id="btn-prev" onclick="prevTrack()" title="قطعه قبلی" class="text-slate-300 hover:text-white transition">
+                    <i class="ph-fill ph-skip-forward text-xl"></i>
+                </button>
+                <button id="btn-play-pause" onclick="togglePlayPause()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white hover:scale-105 text-slate-950 flex items-center justify-center shadow-lg transition transform active:scale-95">
+                    <i id="play-pause-icon" class="ph-fill ph-play text-xl"></i>
+                </button>
+                <button id="btn-next" onclick="nextTrack(true)" title="قطعه بعدی" class="text-slate-300 hover:text-white transition">
+                    <i class="ph-fill ph-skip-back text-xl"></i>
+                </button>
+                <button id="btn-repeat" onclick="cycleRepeatMode()" title="تکرار (Repeat)" class="hidden sm:flex text-slate-400 hover:text-white transition relative">
+                    <i id="repeat-icon" class="ph ph-repeat text-lg"></i>
+                    <span id="repeat-one-badge" class="hidden absolute -top-1 -right-1 text-[9px] font-black bg-khonya-primary text-white w-3.5 h-3.5 rounded-full flex items-center justify-center">1</span>
+                </button>
+            </div>
+
+            <!-- نوار پیشرفت (Seek Bar) -->
+            <div class="w-full flex items-center gap-2 mt-1.5" dir="ltr">
+                <span id="time-current" class="text-[10px] text-slate-400 font-mono w-9 text-right">0:00</span>
+                <div class="relative flex-1 h-5 flex items-center">
+                    <input type="range" id="seek-bar" min="0" max="100" value="0" step="0.1" oninput="handleSeekInput(this.value)" onchange="handleSeekCommit(this.value)"
+                        class="khonya-range w-full">
+                    <div id="seek-markers" class="absolute inset-x-1 top-1/2 -translate-y-1/2 h-2 pointer-events-none"></div>
+                </div>
+                <span id="time-duration" class="text-[10px] text-slate-400 font-mono w-9 text-left">0:00</span>
+            </div>
+        </div>
+
+        <!-- سمت چپ: ابزارهای پیشرفته (Lyrics, Queue, Speed, Crossfade/Gapless, Volume) -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2.5 w-auto sm:w-[30%]">
+            <!-- دکمه متن آهنگ (Lyrics) -->
+            <button onclick="toggleLyricsModal()" title="متن آهنگ (Lyrics)" class="p-2 rounded-xl text-slate-400 hover:text-khonya-accent hover:bg-white/5 transition">
+                <i class="ph ph-microphone-stage text-lg"></i>
+            </button>
+
+            <!-- دکمه صف پخش (Queue) -->
+            <button onclick="toggleQueueDrawer()" title="صف پخش (Queue)" class="p-2 rounded-xl text-slate-400 hover:text-khonya-primary hover:bg-white/5 transition relative">
+                <i class="ph ph-queue text-lg"></i>
+                <span id="queue-count-badge" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-khonya-primary"></span>
+            </button>
+            <button onclick="shareCurrentTrack()" title="اشتراک آهنگ" class="p-2 rounded-xl text-slate-400 hover:text-khonya-accent hover:bg-white/5 transition">
+                <i class="ph ph-share-network text-lg"></i>
+            </button>
+
+            <!-- دکمه تنظیمات صوتی (Speed, Crossfade, Gapless) -->
+            <button onclick="toggleAudioSettingsPopover()" title="تنظیمات پخش (سرعت، کراس‌فید، بدون وقفه)" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition">
+                <i class="ph ph-sliders-horizontal text-lg"></i>
+            </button>
+
+            <!-- کنترل صدا (Volume) در دسکتاپ -->
+            <div class="hidden lg:flex items-center gap-2 mr-1" dir="ltr">
+                <button onclick="toggleMute()" id="volume-btn" class="text-slate-400 hover:text-white transition">
+                    <i id="volume-icon" class="ph ph-speaker-high text-lg"></i>
+                </button>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.85" oninput="setVolume(this.value)" class="khonya-range w-20">
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         بخش ۵: پنل‌های کشویی و مودال‌های پیشرفته پلیر
+         ===================================================================== -->
+
+    <!-- پاپ‌اور تنظیمات پیشرفته صوتی (Playback Speed, Crossfade, Gapless) -->
+    <div id="audio-settings-popover" class="hidden fixed bottom-24 left-4 sm:left-8 z-50 w-72 glass rounded-3xl p-5 shadow-2xl border border-white/15 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <span class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                <i class="ph-fill ph-faders text-khonya-primary text-base"></i>
+                تنظیمات حرفه‌ای صدا
+            </span>
+            <button onclick="toggleAudioSettingsPopover()" class="text-slate-400 hover:text-white">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <!-- سرعت پخش (Playback Speed) -->
+        <div>
+            <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-300">سرعت پخش (Speed)</span>
+                <span id="speed-value-label" class="font-mono font-bold text-khonya-accent">1.0x</span>
+            </div>
+            <div class="grid grid-cols-6 gap-1 bg-black/40 p-1 rounded-xl">
+                <button onclick="setPlaybackSpeed(0.5)" class="speed-opt py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white">0.5</button>
+                <button onclick="setPlaybackSpeed(0.75)" class="speed-opt py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white">0.75</button>
+                <button onclick="setPlaybackSpeed(1)" class="speed-opt py-1 rounded-lg text-[11px] font-mono bg-khonya-primary text-white font-bold">1x</button>
+                <button onclick="setPlaybackSpeed(1.25)" class="speed-opt py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white">1.25</button>
+                <button onclick="setPlaybackSpeed(1.5)" class="speed-opt py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white">1.5</button>
+                <button onclick="setPlaybackSpeed(2)" class="speed-opt py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white">2x</button>
+            </div>
+        </div>
+
+        <!-- کراس‌فید (Crossfade) -->
+        <div>
+            <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-300">کراس‌فید (Crossfade)</span>
+                <span id="crossfade-value-label" class="font-mono font-bold text-khonya-primary">3 ثانیه</span>
+            </div>
+            <input type="range" id="crossfade-slider" min="0" max="12" step="1" value="3" oninput="setCrossfadeDuration(this.value)" class="khonya-range w-full">
+            <p class="text-[10px] text-slate-500 mt-1">محو تدریجی صدای آهنگ فعلی هنگام ورود آهنگ بعدی</p>
+        </div>
+
+        <!-- پخش بدون وقفه (Gapless Playback) -->
+        <div class="flex items-center justify-between pt-1 border-t border-white/10">
+            <div>
+                <span class="text-xs font-bold text-slate-200 block">پخش بدون وقفه (Gapless)</span>
+                <span class="text-[10px] text-slate-500">حذف مکث بین قطعات</span>
+            </div>
+            <button id="gapless-toggle-btn" onclick="toggleGaplessPlayback()" class="w-11 h-6 rounded-full bg-khonya-primary relative transition p-0.5">
+                <span id="gapless-knob" class="block w-5 h-5 rounded-full bg-white shadow transform -translate-x-5 transition"></span>
+            </button>
+        </div>
+
+        <!-- کنترل صدا در موبایل -->
+        <div class="lg:hidden pt-2 border-t border-white/10">
+            <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">میزان صدا</span>
+                <span id="mobile-vol-label" class="font-mono text-slate-400">85%</span>
+            </div>
+            <input type="range" min="0" max="1" step="0.01" value="0.85" oninput="setVolume(this.value)" class="khonya-range w-full" dir="ltr">
+        </div>
+    </div>
+
+    <!-- کشوی صف پخش (Queue Drawer) -->
+    <div id="queue-drawer" class="hidden fixed inset-y-0 left-0 z-50 w-80 sm:w-96 glass-strong border-r border-white/10 p-5 flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+            <h3 class="text-base font-extrabold flex items-center gap-2">
+                <i class="ph-fill ph-queue text-khonya-primary text-xl"></i>
+                <span>صف پخش (Queue)</span>
+            </h3>
+            <div class="flex items-center gap-2">
+                <button onclick="createCollaborativeQueue()" class="text-xs text-khonya-accent hover:underline">صف مشترک</button>
+                <button onclick="clearQueue()" class="text-xs text-red-400 hover:underline">پاک کردن صف</button>
+                <button onclick="toggleQueueDrawer()" class="p-1.5 rounded-full hover:bg-white/10 text-slate-400">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto space-y-5">
+            <div>
+                <span class="text-xs font-bold text-khonya-accent block mb-2">در حال پخش</span>
+                <div id="queue-now-playing" class="p-3 rounded-2xl bg-khonya-primary/15 border border-khonya-primary/30 text-xs text-slate-300">
+                    هیچ آهنگی در حال پخش نیست
+                </div>
+            </div>
+
+            <div>
+                <span class="text-xs font-bold text-slate-400 block mb-2">آهنگ‌های بعدی در صف</span>
+                <div id="queue-next-list" class="space-y-2">
+                    <!-- لیست صف -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تمام‌صفحه متن آهنگ (Synced Lyrics View) -->
+    <div id="lyrics-modal" class="hidden fixed inset-0 z-50 bg-gradient-to-b from-[#1e1538] via-[#0d0d16] to-black flex flex-col p-6 sm:p-10">
+        <div class="flex items-center justify-between max-w-4xl w-full mx-auto pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <img id="lyrics-cover" src="https://placehold.co/100x100/1a1a28/8b5cf6?text=♪" class="w-12 h-12 rounded-xl object-cover shadow">
+                <div>
+                    <h3 id="lyrics-title" class="text-base sm:text-lg font-black text-white">متن آهنگ</h3>
+                    <p id="lyrics-artist" class="text-xs text-khonya-accent">هنرمند</p>
+                </div>
+            </div>
+            <button onclick="toggleLyricsModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                <i class="ph ph-caret-down text-xl"></i>
+            </button>
+        </div>
+
+        <div id="lyrics-container" class="flex-1 max-w-3xl w-full mx-auto overflow-y-auto py-12 px-4 text-center space-y-6">
+            <!-- خطوط متن آهنگ با اسکرول هماهنگ -->
+        </div>
+        <div class="max-w-3xl w-full mx-auto border-t border-white/10 pt-3 space-y-3">
+            <div id="timeline-markers" class="flex flex-wrap gap-2"></div>
+            <div id="track-comments-list" class="max-h-24 overflow-y-auto space-y-1 text-xs"></div>
+            <form onsubmit="submitTrackComment(event)" class="flex gap-2">
+                <input id="track-comment-input" maxlength="280" placeholder="نظر کوتاه در زمان فعلی..." class="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+                <button type="submit" class="px-3 py-2 bg-khonya-primary rounded-xl text-xs font-bold text-white">ثبت</button>
+                <button type="button" onclick="shareCurrentTrack()" aria-label="اشتراک‌گذاری آهنگ" class="px-3 py-2 bg-white/10 rounded-xl text-white"><i class="ph ph-share-network"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- مودال ساخت پلی‌لیست جدید -->
+    <div id="create-playlist-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass w-full max-w-sm rounded-3xl p-6 space-y-4 border border-white/15">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">ساخت پلی‌لیست جدید</h3>
+                <button onclick="closeCreatePlaylistModal()" class="text-slate-400 hover:text-white"><i class="ph ph-x text-lg"></i></button>
+            </div>
+            <form onsubmit="handleCreatePlaylist(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5">نام پلی‌لیست</label>
+                    <input type="text" id="new-playlist-name" required placeholder="نام پلی‌لیست" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-khonya-primary">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-khonya-primary hover:bg-khonya-primaryHover text-white font-bold text-sm">
+                    ایجاد پلی‌لیست
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         منطق جاوااسکریپت اپلیکیشن (State, Audio Engine, Auth, Admin, Ads)
+         ===================================================================== -->
+    <script>
+        /**
+         * کلیدهای ذخیره‌سازی در LocalStorage
+         * نکته مهم: طبق دستور، هیچ کاربر پیش‌فرضی از ابتدا وجود ندارد!
+         */
+        const STORAGE_KEYS = {
+            USERS: 'khonya_users_v1',
+            SESSION: 'khonya_session_v1',
+            TRACKS: 'khonya_tracks_v1',
+            ADS: 'khonya_ads_v1',
+            AD_FREQ: 'khonya_ad_freq_v1',
+            PLAYLISTS: 'khonya_playlists_v1',
+            LIKED: 'khonya_liked_v1'
+        };
+        const API_BASE = '/api';
+        const GUEST_PREVIEW_SECONDS = 20;
+
+        async function copyText(text) {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const input = document.createElement('textarea');
+            input.value = text;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            const copied = document.execCommand('copy');
+            input.remove();
+            if (!copied) throw new Error('کپی خودکار پشتیبانی نمی‌شود؛ پیوند را دستی کپی کنید.');
+        }
+
+        // وضعیت سراسری اپلیکیشن
+        let state = {
+            currentUser: null,
+            tracks: [],
+            ads: [],
+            adFrequency: 2,
+            songsPlayedSinceLastAd: 0,
+            playlists: [],
+            likedTracks: [],
+            
+            // وضعیت پلیر
+            queue: [],
+            currentTrack: null,
+            isPlaying: false,
+            isAdPlaying: false,
+            currentTime: 0,
+            duration: 0,
+            volume: 0.85,
+            isMuted: false,
+            shuffle: false,
+            repeatMode: 'off', // 'off' | 'all' | 'one'
+            playbackSpeed: 1.0,
+            crossfadeSeconds: 3,
+            gapless: true,
+            isSeeking: false,
+            crossfadeTriggered: false,
+            crossfadeTrack: null,
+            crossfadeStarted: false,
+            sharedQueueToken: null,
+            timelineComments: []
+        };
+
+        // موتور صوتی دوگانه: HTML5 Audio + Web Audio API Synthesizer
+        let htmlAudio = new Audio();
+        let transitionAudio = new Audio();
+        htmlAudio.preload = 'metadata';
+        transitionAudio.preload = 'auto';
+        let audioCtx = null;
+        let playbackTimer = null;
+        let synthStep = 0;
+        let greetingTimer = null;
+        const lowPowerDevice = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+            || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+        const playbackIntervalMs = lowPowerDevice ? 500 : 250;
+
+        // =====================================================================
+        // راه‌اندازی اولیه
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', async () => {
+            setupRealtimeSync();
+            setupKeyboardShortcuts();
+            let savedTheme = 'dark';
+            try {
+                savedTheme = localStorage.getItem('khonya_theme') || 'dark';
+            } catch (error) {
+                console.warn('Could not read theme preference:', error);
+            }
+            setTheme(savedTheme);
+            updateGreeting();
+            greetingTimer = setInterval(updateGreeting, 60 * 1000);
+            try {
+                await initStorage();
+                setLiveStatus('پایگاه داده متصل است', 'emerald');
+            } catch (error) {
+                setLiveStatus('اتصال به پایگاه داده برقرار نشد', 'amber');
+                showToast(`خطای پایگاه داده: ${error.message}`, 'error');
+            }
+            showGuestExperience();
+            checkSession();
+            const sharedPlaylistToken = new URLSearchParams(location.search).get('playlist');
+            if (sharedPlaylistToken) loadSharedPlaylist(sharedPlaylistToken);
+            const sharedQueueToken = new URLSearchParams(location.search).get('queue');
+            if (sharedQueueToken) loadSharedQueue(sharedQueueToken);
+            let showWelcome = true;
+            try {
+                showWelcome = !sessionStorage.getItem('khonya_welcome_shown');
+                sessionStorage.setItem('khonya_welcome_shown', '1');
+            } catch (error) {
+                console.warn('Could not save welcome prompt preference:', error);
+            }
+            if (showWelcome) {
+                setTimeout(() => {
+                    if (!state.currentUser) openAuthModal();
+                }, 900);
+            }
+        });
+
+        function setTheme(theme) {
+            const allowedThemes = ['dark', 'retro', 'classic', 'y2k'];
+            const selectedTheme = allowedThemes.includes(theme) ? theme : 'dark';
+            document.body.dataset.theme = selectedTheme;
+            const selector = document.getElementById('theme-switcher');
+            if (selector) selector.value = selectedTheme;
+            try {
+                localStorage.setItem('khonya_theme', selectedTheme);
+            } catch (error) {
+                console.warn('Could not save theme preference:', error);
+            }
+        }
+
+        function showGuestExperience() {
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('mobile-bottom-nav').classList.remove('hidden');
+            document.getElementById('player-bar').classList.remove('hidden');
+            document.getElementById('guest-login-button').classList.remove('hidden');
+            document.getElementById('logout-button').classList.add('hidden');
+            document.getElementById('user-display-name').textContent = 'مهمان';
+            document.getElementById('user-avatar').textContent = 'م';
+            document.getElementById('user-role-label').textContent = 'پیش‌نمایش ۲۰ ثانیه‌ای';
+            renderAllViews();
+        }
+
+        function openAuthModal() {
+            document.getElementById('auth-screen').classList.remove('hidden');
+            switchAuthTab('login');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-screen').classList.add('hidden');
+        }
+
+        function showLoginPrompt(message) {
+            if (message) showToast(message, 'info');
+            openAuthModal();
+        }
+
+        async function apiRequest(path, options = {}) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                ...options,
+                headers: {
+                    ...(options.body && !(options.body instanceof Blob) ? { 'Content-Type': 'application/json' } : {}),
+                    ...options.headers
+                }
+            });
+            let data = null;
+            if (response.status !== 204) {
+                const contentType = response.headers.get('content-type') || '';
+                const body = await response.text();
+                if (!contentType.toLowerCase().includes('application/json')) {
+                    throw new Error('The server returned an unexpected response. Open the site at http://127.0.0.1:4173 and make sure node server.js is running.');
+                }
+                try {
+                    data = body ? JSON.parse(body) : null;
+                } catch {
+                    throw new Error('The server returned invalid JSON. Restart node server.js and try again.');
+                }
+            }
+            if (!response.ok) throw new Error(data?.error || `درخواست ناموفق بود (${response.status}).`);
+            return data;
+        }
+
+        async function refreshDatabaseState(render = true) {
+            const data = await apiRequest('/state');
+            state.tracks = data.tracks;
+            state.ads = data.ads;
+            state.playlists = data.playlists;
+            state.likedTracks = data.likedTracks;
+            state.adFrequency = data.adFrequency;
+
+            if (state.currentTrack && !state.isAdPlaying) {
+                const updatedTrack = state.tracks.find(track => track.id === state.currentTrack.id);
+                if (updatedTrack) state.currentTrack = updatedTrack;
+                else stopAudioEngine();
+            }
+            if (render && state.currentUser) renderAllViews();
+        }
+
+        function readJSON(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value ? JSON.parse(value) : fallback;
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function setupRealtimeSync() {
+            if ('EventSource' in window) {
+                const events = new EventSource('/api/events');
+                events.addEventListener('changed', () => {
+                    refreshDatabaseState().catch(error => {
+                        setLiveStatus('همگام‌سازی ناموفق', 'amber');
+                        console.error('Database refresh failed:', error);
+                    });
+                    if (state.sharedQueueToken) loadSharedQueue(state.sharedQueueToken);
+                    if (state.currentTrack && !document.getElementById('lyrics-modal').classList.contains('hidden')) {
+                        loadTrackComments(state.currentTrack.id);
+                    }
+                });
+                events.onerror = () => setLiveStatus('در انتظار اتصال مجدد...', 'amber');
+                window.khonyaEvents = events;
+            } else {
+                setInterval(() => {
+                    refreshDatabaseState().catch(error => console.error('Database refresh failed:', error));
+                }, 15000);
+            }
+        }
+
+        function setLiveStatus(text, tone = 'emerald') {
+            const statusText = document.getElementById('live-status-text');
+            const statusDot = document.getElementById('live-status-dot');
+            if (!statusText || !statusDot) return;
+            statusText.textContent = text;
+            statusDot.className = `w-1.5 h-1.5 rounded-full ${tone === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}`;
+        }
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', event => {
+                if (event.target.matches('input, textarea, select') || event.altKey || event.ctrlKey || event.metaKey) return;
+                if (event.code === 'Space') {
+                    event.preventDefault();
+                    togglePlayPause();
+                } else if (event.code === 'ArrowRight') {
+                    nextTrack(true);
+                } else if (event.code === 'ArrowLeft') {
+                    prevTrack();
+                } else if (event.code === 'ArrowUp' || event.key === '+') {
+                    event.preventDefault();
+                    setVolume(Math.min(1, state.volume + 0.05));
+                } else if (event.code === 'ArrowDown' || event.key === '-') {
+                    event.preventDefault();
+                    setVolume(Math.max(0, state.volume - 0.05));
+                } else if (event.key.toLowerCase() === 'l') {
+                    toggleLikeCurrentTrack();
+                } else if (event.key.toLowerCase() === 'q') {
+                    toggleQueueDrawer();
+                } else if (event.key.toLowerCase() === 'y') {
+                    toggleLyricsModal();
+                }
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    closeAuthModal();
+                }
+            });
+        }
+
+        async function initStorage() {
+            // Persistent application data is loaded exclusively from SQLite-backed APIs.
+            // Only harmless UI preferences may remain in LocalStorage.
+            [STORAGE_KEYS.USERS, STORAGE_KEYS.SESSION, STORAGE_KEYS.TRACKS, STORAGE_KEYS.ADS, STORAGE_KEYS.PLAYLISTS, STORAGE_KEYS.LIKED, STORAGE_KEYS.AD_FREQ]
+                .forEach(key => localStorage.removeItem(key));
+            await refreshDatabaseState(false);
+        }
+
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let text = 'روز بخیر';
+            if (hour >= 5 && hour < 12) text = 'صبح بخیر';
+            else if (hour >= 12 && hour < 17) text = 'ظهر بخیر';
+            else if (hour >= 17 && hour < 21) text = 'عصر بخیر';
+            else text = 'شب بخیر';
+            document.getElementById('greeting-time').textContent = text;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600/95 border-emerald-400 text-white',
+                error: 'bg-rose-600/95 border-rose-400 text-white',
+                warning: 'bg-amber-500/95 border-amber-300 text-slate-950 font-bold',
+                info: 'bg-khonya-card/95 border-khonya-primary text-white'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm flex items-center justify-between gap-3 backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+            const messageElement = document.createElement('span');
+            messageElement.textContent = message;
+            const closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.className = 'opacity-75 hover:opacity-100';
+            closeButton.setAttribute('aria-label', 'بستن اعلان');
+            closeButton.innerHTML = '<i class="ph ph-x"></i>';
+            closeButton.addEventListener('click', () => toast.remove());
+            toast.append(messageElement, closeButton);
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // =====================================================================
+        // سیستم احراز هویت (ورود، ثبت‌نام، Google OAuth و ورود مدیر)
+        // =====================================================================
+        function switchAuthTab(tab) {
+            ['login', 'signup', 'admin'].forEach(t => {
+                const form = document.getElementById(`form-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    form.classList.remove('hidden');
+                    btn.classList.add('bg-khonya-primary', 'text-white', 'shadow');
+                    btn.classList.remove('text-slate-400', 'text-amber-400/80');
+                } else {
+                    form.classList.add('hidden');
+                    btn.classList.remove('bg-khonya-primary', 'text-white', 'shadow');
+                    btn.classList.add(t === 'admin' ? 'text-amber-400/80' : 'text-slate-400');
+                }
+            });
+        }
+
+        async function handleUserSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const password = document.getElementById('signup-password').value;
+
+            try {
+                const user = await apiRequest('/auth/signup', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, username, email, password })
+                });
+                loginSuccess(user);
+                showToast(`خوش آمدی ${name}! حساب شما با موفقیت ساخته شد.`, 'success');
+            } catch (error) {
+                showToast(`ثبت‌نام ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        async function handleUserLogin(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const user = await apiRequest('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ identifier, password })
+                });
+                loginSuccess(user);
+                showToast(`سلام مجدد ${user.name}!`, 'success');
+            } catch (error) {
+                showToast(`ورود ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const adminName = document.getElementById('admin-name-input').value.trim() || 'مدیر سیستم';
+            const pass = document.getElementById('admin-pass-input').value;
+
+            try {
+                await apiRequest('/admin/verify', {
+                    method: 'POST',
+                    body: JSON.stringify({ secret: pass, name: adminName })
+                });
+                const adminSession = await apiRequest('/auth/me');
+                loginSuccess(adminSession);
+                navigateTo('admin');
+                showToast('ورود موفق به پنل مدیریت خنیا موزیک', 'success');
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        function loginSuccess(user) {
+            state.currentUser = user;
+            state.likedTracks = [];
+            refreshDatabaseState(false).then(renderAllViews).catch(error => {
+                showToast(`خطای پایگاه داده: ${error.message}`, 'error');
+            });
+
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('mobile-bottom-nav').classList.remove('hidden');
+            document.getElementById('player-bar').classList.remove('hidden');
+            document.getElementById('guest-login-button').classList.add('hidden');
+            document.getElementById('logout-button').classList.remove('hidden');
+
+            // تنظیم اطلاعات پروفایل در هدر
+            document.getElementById('user-display-name').textContent = user.name;
+            document.getElementById('user-avatar').textContent = user.name.charAt(0);
+            document.getElementById('user-role-label').textContent = user.role === 'admin' ? 'مدیر سیستم' : (user.provider === 'google' ? 'حساب گوگل' : 'کاربر خنیا');
+            if (state.currentTrack?.audioUrl) prepareNextAudio();
+
+            // نمایش دکمه‌های پنل مدیریت فقط برای مدیر
+            const isAdmin = user.role === 'admin';
+            document.getElementById('sidebar-admin-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('mobile-admin-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('header-admin-badge').classList.toggle('hidden', !isAdmin);
+            if (isAdmin) document.getElementById('header-admin-badge').classList.add('flex');
+
+            renderAllViews();
+        }
+
+        async function checkSession() {
+            try {
+                const user = await apiRequest('/auth/me');
+                loginSuccess(user);
+            } catch (error) {
+                if (!error.message.includes('No active session')) {
+                    console.error('Could not restore user session:', error);
+                }
+            }
+        }
+
+        async function logoutUser() {
+            try {
+                await apiRequest('/auth/logout', { method: 'POST' });
+            } catch (error) {
+                showToast(`خروج انجام نشد: ${error.message}`, 'error');
+                return;
+            }
+            state.currentUser = null;
+            state.likedTracks = [];
+            prepareNextAudio();
+            if (state.currentTime >= GUEST_PREVIEW_SECONDS) {
+                state.isPlaying = false;
+                htmlAudio.pause();
+                transitionAudio.pause();
+                updatePlayerUI();
+                renderSeekMarkers();
+            }
+            showGuestExperience();
+            showToast('از حساب کاربری خارج شدید.', 'info');
+        }
+
+        // =====================================================================
+        // ناوبری بین صفحات و رندر رابط کاربری
+        // =====================================================================
+        function navigateTo(viewName) {
+            if (viewName === 'library' && !state.currentUser) {
+                showLoginPrompt('برای دیدن کتابخانه و پلی‌لیست‌های شخصی وارد شوید.');
+                return;
+            }
+            if (viewName === 'admin' && state.currentUser?.role !== 'admin') {
+                showToast('شما دسترسی مدیریت ندارید.', 'error');
+                return;
+            }
+
+            const views = ['home', 'search', 'library', 'playlist-detail', 'admin'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            const titles = {
+                home: 'خانه',
+                search: 'جستجو در خنیا',
+                library: 'کتابخانه من',
+                'playlist-detail': 'پلی‌لیست',
+                admin: 'پنل مدیریت خنیا موزیک'
+            };
+            document.getElementById('page-title').textContent = titles[viewName] || 'خنیا موزیک';
+
+            // آپدیت استایل منوها
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const active = btn.dataset.nav === viewName;
+                btn.classList.toggle('bg-khonya-primary/20', active);
+                btn.classList.toggle('text-white', active);
+                if (!btn.classList.contains('text-amber-400')) {
+                    btn.classList.toggle('text-slate-400', !active);
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-item').forEach(btn => {
+                const active = btn.dataset.nav === viewName;
+                if (!btn.classList.contains('text-amber-400')) {
+                    btn.classList.toggle('text-khonya-primary', active);
+                    btn.classList.toggle('text-slate-400', !active);
+                }
+            });
+
+            if (viewName === 'admin') renderAdminPanel();
+            if (viewName === 'library') {
+                renderLibraryView();
+                loadListeningStats();
+            }
+            if (viewName === 'search') handleSearch(document.getElementById('search-input').value);
+        }
+
+        function renderAllViews() {
+            renderSidebarPlaylists();
+            renderHomeView();
+            renderLibraryView();
+            renderAdminPanel();
+            updateQueueUI();
+        }
+
+        function renderHomeView() {
+            document.getElementById('total-tracks-badge').textContent = `${state.tracks.length} قطعه`;
+
+            // دسترسی سریع
+            const quickGrid = document.getElementById('quick-access-grid');
+            const userPlaylists = state.playlists.filter(p => p.ownerId === state.currentUser?.id);
+            
+            let quickHTML = `
+                <div onclick="openLikedPlaylist()" class="flex items-center gap-3 bg-khonya-card/80 hover:bg-khonya-hover border border-white/5 rounded-2xl p-2.5 cursor-pointer transition group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-purple-700 flex items-center justify-center text-white shadow">
+                        <i class="ph-fill ph-heart text-xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs sm:text-sm font-bold text-white truncate">آهنگ‌های مورد علاقه</h4>
+                        <p class="text-[11px] text-slate-400">${state.likedTracks.length} قطعه</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-khonya-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow-lg">
+                        <i class="ph-fill ph-play text-sm"></i>
+                    </div>
+                </div>
+            `;
+
+            userPlaylists.slice(0, 5).forEach(pl => {
+                quickHTML += `
+                    <div onclick="openPlaylistDetail('${pl.id}')" class="flex items-center gap-3 bg-khonya-card/80 hover:bg-khonya-hover border border-white/5 rounded-2xl p-2.5 cursor-pointer transition group">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-khonya-primary to-khonya-accent flex items-center justify-center text-white shadow">
+                            <i class="ph-fill ph-playlist text-xl"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${escapeHTML(pl.name)}</h4>
+                            <p class="text-[11px] text-slate-400">${pl.trackIds.length} قطعه</p>
+                        </div>
+                    </div>
+                `;
+            });
+            quickGrid.innerHTML = quickHTML;
+
+            // گرید آهنگ‌ها
+            const tracksGrid = document.getElementById('home-tracks-grid');
+            tracksGrid.innerHTML = state.tracks.map(track => {
+                const isCurrent = state.currentTrack?.id === track.id && !state.isAdPlaying;
+                const isLiked = state.likedTracks.includes(track.id);
+                return `
+                    <div class="bg-khonya-card/70 hover:bg-khonya-hover border border-white/5 rounded-2xl p-3.5 transition group flex flex-col justify-between">
+                        <div>
+                            <div class="relative aspect-square rounded-xl overflow-hidden mb-3 bg-khonya-surface shadow-md">
+                                <img src="${track.cover}" onerror="this.src='https://placehold.co/400x400/1a1a28/8b5cf6?text=Music'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <button onclick="playTrackById('${track.id}')" class="absolute bottom-2.5 left-2.5 w-11 h-11 rounded-full bg-khonya-primary hover:bg-khonya-primaryHover text-white flex items-center justify-center shadow-xl transition transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 ${isCurrent ? '!opacity-100 !translate-y-0' : ''}">
+                                    <i class="ph-fill ${isCurrent && state.isPlaying ? 'ph-pause' : 'ph-play'} text-lg"></i>
+                                </button>
+                            </div>
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate ${isCurrent ? 'text-khonya-accent' : ''}">${escapeHTML(track.title)}</h4>
+                            <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHTML(track.artist)}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/5">
+                            <button onclick="toggleLikeTrack('${track.id}')" title="علاقه‌مندی" class="text-slate-400 hover:text-pink-500 transition">
+                                <i class="${isLiked ? 'ph-fill ph-heart text-pink-500' : 'ph ph-heart'} text-base"></i>
+                            </button>
+                            <button onclick="addToQueue('${track.id}')" title="افزودن به صف پخش" class="text-slate-400 hover:text-khonya-primary transition flex items-center gap-1 text-[11px]">
+                                <i class="ph ph-plus-circle text-base"></i>
+                                <span>صف</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            renderDiscoverySections();
+        }
+
+        function renderDiscoverySections() {
+            const storyCards = [
+                ['night', 'رانندگی نیمه‌شب', 'آرام، تیره و مناسب جاده'],
+                ['focus', 'تمرکز عمیق', 'کم‌انرژی یا بی‌کلام برای مطالعه'],
+                ['road', 'سفر جاده‌ای', 'ضرب‌آهنگ پرانرژی برای مسیر']
+            ];
+            document.getElementById('story-radio-grid').innerHTML = storyCards.map(([key, title, description]) => `
+                <button onclick="startStoryRadio('${key}')" class="text-right p-4 rounded-2xl bg-white/5 hover:bg-khonya-primary/15 border border-white/10 transition">
+                    <span class="text-sm font-bold text-white block">${title}</span>
+                    <span class="text-[11px] text-slate-400">${description}</span>
+                </button>
+            `).join('');
+            const independent = state.tracks.filter(track => track.independent);
+            document.getElementById('independent-tracks').innerHTML = independent.length
+                ? independent.map(track => `
+                    <button onclick="playTrackById('${track.id}')" class="text-right flex items-center gap-3 p-2 rounded-xl bg-white/5 hover:bg-white/10">
+                        <img src="${escapeHTML(track.cover)}" alt="" class="w-10 h-10 rounded-lg object-cover">
+                        <span class="min-w-0"><span class="block text-xs font-bold truncate">${escapeHTML(track.title)}</span><span class="block text-[10px] text-slate-400 truncate">${escapeHTML(track.artist)}</span></span>
+                    </button>
+                `).join('')
+                : `<p class="col-span-full text-xs text-slate-500">هنوز قطعه‌ای با برچسب مستقل ثبت نشده است.</p>`;
+        }
+
+        function generateMoodRadio() {
+            if (!state.tracks.length) {
+                showToast('هنوز آهنگی برای ساخت رادیو وجود ندارد.', 'info');
+                return;
+            }
+            const energy = Number(document.getElementById('mood-energy').value);
+            const darkness = Number(document.getElementById('mood-darkness').value);
+            const tempo = Number(document.getElementById('mood-tempo').value);
+            const vocalMode = document.getElementById('mood-vocal-mode').value;
+            const matches = state.tracks
+                .filter(track => vocalMode === 'all' || (vocalMode === 'instrumental' ? track.instrumental : !track.instrumental))
+                .sort((a, b) => {
+                    const score = track => Math.abs(track.energy - energy)
+                        + Math.abs(track.darkness - darkness)
+                        + Math.abs((track.tempo || 120) - tempo) / 180;
+                    return score(a) - score(b);
+                });
+            if (!matches.length) {
+                showToast('قطعه بی‌کلامی مطابق این فیلترها پیدا نشد.', 'info');
+                return;
+            }
+            state.queue = matches;
+            startTrackPlayback(matches[0]);
+            showToast(`رادیوی حال‌وهوا با ${matches.length} قطعه ساخته شد.`, 'success');
+        }
+
+        function startStoryRadio(kind) {
+            const filters = {
+                night: track => track.darkness >= 0.55 && track.tempo <= 115,
+                focus: track => track.instrumental || track.energy <= 0.4,
+                road: track => track.energy >= 0.55 && track.tempo >= 110
+            };
+            const matched = state.tracks.filter(filters[kind] || (() => true));
+            const queue = matched.length ? matched : state.tracks;
+            if (!queue.length) {
+                showToast('هنوز آهنگی برای این میکس وجود ندارد.', 'info');
+                return;
+            }
+            state.queue = [...queue];
+            startTrackPlayback(state.queue[0]);
+            showToast(`میکس «${kind === 'night' ? 'رانندگی نیمه‌شب' : kind === 'focus' ? 'تمرکز عمیق' : 'سفر جاده‌ای'}» آماده شد.`, 'success');
+        }
+
+        function handleSearch(query) {
+            const q = (query || '').trim().toLowerCase();
+            const filtered = state.tracks.filter(t =>
+                t.title.toLowerCase().includes(q) ||
+                t.artist.toLowerCase().includes(q) ||
+                (t.album && t.album.toLowerCase().includes(q))
+            );
+
+            const list = document.getElementById('search-results-list');
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">هیچ نتیجه‌ای یافت نشد.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(track => `
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-khonya-card/60 hover:bg-khonya-hover border border-white/5 transition">
+                    <div class="flex items-center gap-3 min-w-0 cursor-pointer flex-1" onclick="playTrackById('${track.id}')">
+                        <img src="${track.cover}" class="w-11 h-11 rounded-xl object-cover">
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-white truncate">${escapeHTML(track.title)}</h4>
+                            <p class="text-xs text-slate-400 truncate">${escapeHTML(track.artist)} • ${escapeHTML(track.album || 'تک‌آهنگ')}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="addToQueue('${track.id}')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-khonya-primary/20 text-xs text-slate-300 hover:text-white transition">
+                            + صف پخش
+                        </button>
+                        <button onclick="playTrackById('${track.id}')" class="w-9 h-9 rounded-full bg-khonya-primary text-white flex items-center justify-center">
+                            <i class="ph-fill ph-play text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // پلی‌لیست‌ها و علاقه‌مندی‌ها
+        // =====================================================================
+        function openCreatePlaylistModal() {
+            if (!state.currentUser) {
+                showLoginPrompt('برای ساخت پلی‌لیست شخصی وارد شوید.');
+                return;
+            }
+            document.getElementById('create-playlist-modal').classList.remove('hidden');
+        }
+
+        function closeCreatePlaylistModal() {
+            document.getElementById('create-playlist-modal').classList.add('hidden');
+        }
+
+        async function handleCreatePlaylist(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-playlist-name').value.trim();
+            if (!name || !state.currentUser) return;
+
+            try {
+                await apiRequest('/playlists', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, ownerId: state.currentUser.id })
+                });
+                await refreshDatabaseState(false);
+            } catch (error) {
+                showToast(`ساخت پلی‌لیست ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+            document.getElementById('new-playlist-name').value = '';
+            closeCreatePlaylistModal();
+            renderAllViews();
+            showToast(`پلی‌لیست «${name}» ساخته شد.`, 'success');
+        }
+
+        function renderSidebarPlaylists() {
+            const container = document.getElementById('sidebar-playlists');
+            const userPls = state.playlists.filter(p => p.ownerId === state.currentUser?.id);
+
+            let html = `
+                <button onclick="openLikedPlaylist()" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/5 text-right transition">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-heart text-white text-sm"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">آهنگ‌های مورد علاقه</div>
+                        <div class="text-[10px] text-slate-400">${state.likedTracks.length} قطعه</div>
+                    </div>
+                </button>
+            `;
+
+            userPls.forEach(pl => {
+                html += `
+                    <button onclick="openPlaylistDetail('${pl.id}')" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/5 text-right transition">
+                        <div class="w-9 h-9 rounded-lg bg-khonya-surface border border-white/10 flex items-center justify-center shrink-0 text-khonya-primary">
+                            <i class="ph-fill ph-music-notes-simple text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-200 truncate">${escapeHTML(pl.name)}</div>
+                            <div class="text-[10px] text-slate-500">${pl.trackIds.length} قطعه</div>
+                        </div>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        async function toggleLikeTrack(trackId) {
+            if (!state.currentUser) {
+                showLoginPrompt('برای ذخیره آهنگ‌ها در علاقه‌مندی‌ها وارد شوید.');
+                return;
+            }
+            const idx = state.likedTracks.indexOf(trackId);
+            try {
+                await apiRequest(`/likes/${encodeURIComponent(trackId)}`, {
+                    method: idx > -1 ? 'DELETE' : 'PUT',
+                    body: JSON.stringify({ userId: state.currentUser.id })
+                });
+                await refreshDatabaseState(false);
+            } catch (error) {
+                showToast(`به‌روزرسانی علاقه‌مندی ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+            showToast(idx > -1 ? 'از علاقه‌مندی‌ها حذف شد.' : 'به آهنگ‌های مورد علاقه اضافه شد.', idx > -1 ? 'info' : 'success');
+            updatePlayerLikeIcon();
+            renderAllViews();
+        }
+
+        function toggleLikeCurrentTrack() {
+            if (state.currentTrack && !state.isAdPlaying) {
+                toggleLikeTrack(state.currentTrack.id);
+            }
+        }
+
+        function updatePlayerLikeIcon() {
+            const btn = document.getElementById('player-like-btn');
+            if (!state.currentTrack || state.isAdPlaying) {
+                btn.innerHTML = `<i class="ph ph-heart text-lg"></i>`;
+                return;
+            }
+            const liked = state.likedTracks.includes(state.currentTrack.id);
+            btn.innerHTML = `<i class="${liked ? 'ph-fill ph-heart text-pink-500' : 'ph ph-heart'} text-lg"></i>`;
+        }
+
+        function openLikedPlaylist() {
+            if (!state.currentUser) {
+                showLoginPrompt('برای دیدن آهنگ‌های مورد علاقه وارد شوید.');
+                return;
+            }
+            navigateTo('playlist-detail');
+            const likedList = state.tracks.filter(t => state.likedTracks.includes(t.id));
+            document.getElementById('playlist-detail-header').innerHTML = `
+                <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-700 flex items-center justify-center shadow-xl shrink-0">
+                    <i class="ph-fill ph-heart text-5xl text-white"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-pink-300">پلی‌لیست شخصی</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">آهنگ‌های مورد علاقه</h2>
+                    <p class="text-xs text-slate-400 mt-1">${likedList.length} قطعه موسیقی</p>
+                </div>
+            `;
+            renderPlaylistTracks(likedList, null);
+        }
+
+        function openPlaylistDetail(playlistId) {
+            const pl = state.playlists.find(p => p.id === playlistId);
+            if (!pl) return;
+            navigateTo('playlist-detail');
+            const plTracks = state.tracks.filter(t => pl.trackIds.includes(t.id));
+
+            document.getElementById('playlist-detail-header').innerHTML = `
+                <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-khonya-primary to-khonya-accent flex items-center justify-center shadow-xl shrink-0">
+                    <i class="ph-fill ph-playlist text-5xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                    <span class="text-xs font-bold text-khonya-accent">پلی‌لیست</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">${escapeHTML(pl.name)}</h2>
+                    <p class="text-xs text-slate-400 mt-1">${plTracks.length} قطعه</p>
+                </div>
+                <button onclick="sharePlaylist('${pl.id}')" class="px-3 py-2 rounded-xl bg-white/10 text-xs text-white"><i class="ph ph-share-network ml-1"></i>اشتراک</button>
+            `;
+            renderPlaylistTracks(plTracks, pl.id);
+        }
+
+        async function sharePlaylist(playlistId) {
+            if (!state.currentUser) {
+                showLoginPrompt('برای ساخت پیوند اشتراک پلی‌لیست وارد شوید.');
+                return;
+            }
+            try {
+                const result = await apiRequest(`/playlists/${encodeURIComponent(playlistId)}/share`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ enabled: true })
+                });
+                try {
+                    await copyText(result.shareUrl);
+                } catch (error) {
+                    if (!navigator.share) throw error;
+                    await navigator.share({ title: 'پلی‌لیست خنیا', url: result.shareUrl });
+                }
+                showToast('پلی‌لیست برای اشتراک آماده است.', 'success');
+            } catch (error) {
+                showToast(`اشتراک پلی‌لیست ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        async function shareCurrentTrack() {
+            const track = state.currentTrack;
+            if (!track || state.isAdPlaying) {
+                showToast('ابتدا یک آهنگ را انتخاب کنید.', 'info');
+                return;
+            }
+            const shareUrl = location.origin + location.pathname;
+            const shareData = { title: track.title, text: `${track.title} — ${track.artist}`, url: shareUrl };
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1080;
+                const context = canvas.getContext('2d');
+                const gradient = context.createLinearGradient(0, 0, 1080, 1080);
+                gradient.addColorStop(0, '#312e81');
+                gradient.addColorStop(1, '#09090e');
+                context.fillStyle = gradient;
+                context.fillRect(0, 0, 1080, 1080);
+                if (track.cover) {
+                    try {
+                        const cover = new Image();
+                        cover.crossOrigin = 'anonymous';
+                        cover.src = track.cover;
+                        await cover.decode();
+                        context.drawImage(cover, 140, 110, 800, 620);
+                    } catch (error) {
+                        console.warn('Could not include remote cover art in share card:', error);
+                    }
+                }
+                context.fillStyle = '#ffffff';
+                context.textAlign = 'right';
+                context.direction = 'rtl';
+                context.font = 'bold 58px Vazirmatn, sans-serif';
+                context.fillText(track.title.slice(0, 32), 930, 840);
+                context.fillStyle = '#c4b5fd';
+                context.font = '36px Vazirmatn, sans-serif';
+                context.fillText(track.artist.slice(0, 42), 930, 905);
+                context.fillStyle = '#94a3b8';
+                context.font = '26px sans-serif';
+                context.fillText('KHONYA MUSIC', 930, 980);
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                if (blob && typeof File === 'function') {
+                    const file = new File([blob], 'khonya-track.png', { type: 'image/png' });
+                    if (navigator.canShare?.({ files: [file] })) {
+                        await navigator.share({ ...shareData, files: [file] });
+                        return;
+                    }
+                }
+                if (blob) {
+                    const cardUrl = URL.createObjectURL(blob);
+                    const download = document.createElement('a');
+                    download.href = cardUrl;
+                    download.download = 'khonya-track.png';
+                    download.click();
+                    setTimeout(() => URL.revokeObjectURL(cardUrl), 1000);
+                }
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                    return;
+                }
+                await navigator.clipboard.writeText(`${shareData.text}\n${shareUrl}`);
+                showToast('پیوند آهنگ کپی شد؛ کارت تصویری نیز آماده اشتراک است.', 'success');
+            } catch (error) {
+                if (error.name !== 'AbortError') showToast(`اشتراک آهنگ ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadSharedPlaylist(token) {
+            try {
+                const result = await apiRequest(`/shared-playlists/${encodeURIComponent(token)}`);
+                state.tracks = [...state.tracks.filter(track => !result.tracks.some(shared => shared.id === track.id)), ...result.tracks];
+                state.queue = [...result.tracks];
+                navigateTo('playlist-detail');
+                document.getElementById('playlist-detail-header').innerHTML = `
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-khonya-primary to-khonya-accent flex items-center justify-center">
+                        <i class="ph-fill ph-playlist text-4xl text-white"></i>
+                    </div>
+                    <div><span class="text-xs text-khonya-accent">پلی‌لیست اشتراکی</span>
+                        <h2 class="text-2xl font-black">${escapeHTML(result.playlist.name)}</h2>
+                        <p class="text-xs text-slate-400">${result.tracks.length} قطعه</p>
+                    </div>`;
+                renderPlaylistTracks(result.tracks, null);
+            } catch (error) {
+                showToast(`بارگذاری پلی‌لیست اشتراکی ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        function renderPlaylistTracks(tracksList, playlistId) {
+            const container = document.getElementById('playlist-detail-tracks');
+            let html = '';
+            if (tracksList.length === 0) {
+                html += `<div class="text-center py-8 text-slate-500 text-sm">این پلی‌لیست هنوز خالی است.</div>`;
+            } else {
+                html += tracksList.map(t => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-khonya-card/60 border border-white/5">
+                        <div class="flex items-center gap-3 cursor-pointer" onclick="playTrackById('${t.id}')">
+                            <img src="${t.cover}" class="w-10 h-10 rounded-xl object-cover">
+                            <div>
+                                <div class="text-sm font-bold text-white">${t.title}</div>
+                                <div class="text-xs text-slate-400">${t.artist}</div>
+                            </div>
+                        </div>
+                        <button onclick="playTrackById('${t.id}')" class="w-9 h-9 rounded-full bg-khonya-primary text-white flex items-center justify-center">
+                            <i class="ph-fill ph-play text-sm"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            if (playlistId) {
+                const available = state.tracks.filter(t => !tracksList.some(x => x.id === t.id));
+                if (available.length > 0) {
+                    html += `<div class="pt-6 border-t border-white/10 mt-6">
+                        <h4 class="text-xs font-bold text-slate-400 mb-3">افزودن آهنگ به این پلی‌لیست:</h4>
+                        <div class="space-y-2">
+                            ${available.map(t => `
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5">
+                                    <span class="text-xs text-white">${t.title} - <span class="text-slate-400">${t.artist}</span></span>
+                                    <button onclick="addTrackToPlaylist('${playlistId}', '${t.id}')" class="px-3 py-1 rounded-lg bg-khonya-primary/20 text-khonya-primary hover:bg-khonya-primary hover:text-white text-xs font-bold transition">
+                                        + افزودن
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+                }
+            }
+
+            container.innerHTML = html;
+        }
+
+        async function addTrackToPlaylist(playlistId, trackId) {
+            const pl = state.playlists.find(p => p.id === playlistId);
+            if (pl && !pl.trackIds.includes(trackId)) {
+                try {
+                    await apiRequest(`/playlists/${encodeURIComponent(playlistId)}/tracks`, {
+                        method: 'POST',
+                        body: JSON.stringify({ songId: trackId })
+                    });
+                    await refreshDatabaseState(false);
+                } catch (error) {
+                    showToast(`افزودن آهنگ ناموفق بود: ${error.message}`, 'error');
+                    return;
+                }
+                renderSidebarPlaylists();
+                openPlaylistDetail(playlistId);
+                showToast('آهنگ به پلی‌لیست اضافه شد.', 'success');
+            }
+        }
+
+        function renderLibraryView() {
+            const container = document.getElementById('library-content');
+            const userPls = state.playlists.filter(p => p.ownerId === state.currentUser?.id);
+            container.innerHTML = `
+                <section class="glass rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div><h3 class="font-extrabold">آمار شنیدن شما</h3><p class="text-xs text-slate-400 mt-1">بر اساس پخش‌های این حساب</p></div>
+                        <span id="listening-total" class="text-xs text-khonya-accent">در حال بارگذاری…</span>
+                    </div>
+                    <div id="listening-stat-details" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+                </section>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div onclick="openLikedPlaylist()" class="p-5 rounded-3xl bg-gradient-to-br from-pink-600/30 to-purple-900/30 border border-pink-500/30 cursor-pointer hover:scale-[1.01] transition">
+                        <i class="ph-fill ph-heart text-3xl text-pink-400 mb-3 block"></i>
+                        <h4 class="text-base font-black text-white">آهنگ‌های مورد علاقه</h4>
+                        <p class="text-xs text-slate-300 mt-1">${state.likedTracks.length} قطعه ذخیره شده</p>
+                    </div>
+                    ${userPls.map(pl => `
+                        <div onclick="openPlaylistDetail('${pl.id}')" class="p-5 rounded-3xl bg-khonya-card border border-white/10 cursor-pointer hover:border-khonya-primary transition">
+                            <i class="ph-fill ph-playlist text-3xl text-khonya-primary mb-3 block"></i>
+                            <h4 class="text-base font-black text-white">${escapeHTML(pl.name)}</h4>
+                            <p class="text-xs text-slate-400 mt-1">${pl.trackIds.length} قطعه موسیقی</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        async function loadListeningStats() {
+            if (!state.currentUser) return;
+            try {
+                const stats = await apiRequest('/stats/me');
+                const total = document.getElementById('listening-total');
+                const details = document.getElementById('listening-stat-details');
+                if (!total || !details) return;
+                total.textContent = `${stats.totalPlays} پخش`;
+                const renderList = (title, items, label) => `
+                    <div class="rounded-xl bg-white/5 p-3"><strong class="block mb-2 text-slate-200">${title}</strong>
+                    ${items.length ? items.map(item => `<div class="flex justify-between gap-2 text-slate-400 py-0.5"><span>${escapeHTML(label(item))}</span><span>${item.plays}</span></div>`).join('') : '<span class="text-slate-500">هنوز داده‌ای نیست.</span>'}
+                    </div>`;
+                details.innerHTML = renderList('هنرمندان برتر', stats.topArtists, item => item.name)
+                    + renderList('سبک‌ها', stats.topGenres, item => item.name)
+                    + renderList('ساعت‌های اوج (UTC)', stats.peakHours, item => `${item.hour}:00`);
+            } catch (error) {
+                const total = document.getElementById('listening-total');
+                if (total) total.textContent = 'آمار در دسترس نیست';
+                console.error('Could not load listening stats:', error);
+            }
+        }
+
+        // =====================================================================
+        // پنل مدیریت (Admin Panel: آپلود آهنگ، مدیریت آگهی و تنظیمات)
+        // =====================================================================
+        async function renderAdminPanel() {
+            let users = [];
+            if (state.currentUser?.role === 'admin') {
+                try {
+                    users = await apiRequest('/admin/users');
+                } catch (error) {
+                    showToast(`دریافت فهرست کاربران ناموفق بود: ${error.message}`, 'error');
+                }
+            }
+            document.getElementById('stat-tracks').textContent = state.tracks.length;
+            document.getElementById('stat-ads').textContent = state.ads.length;
+            document.getElementById('stat-users').textContent = users.length;
+            document.getElementById('ad-frequency-input').value = state.adFrequency;
+
+            // لیست آگهی‌ها
+            const adsList = document.getElementById('admin-ads-list');
+            adsList.innerHTML = state.ads.length === 0
+                ? `<p class="text-xs text-slate-500">هیچ آگهی ثبت نشده است.</p>`
+                : state.ads.map(ad => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/5">
+                        <div>
+                            <div class="text-xs font-bold text-amber-300">${ad.title}</div>
+                            <div class="text-[10px] text-slate-400">اسپانسر: ${ad.sponsor} • مدت: ${ad.duration} ثانیه</div>
+                        </div>
+                        <button onclick="deleteAd('${ad.id}')" class="p-1.5 text-red-400 hover:bg-red-500/20 rounded-lg">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+            // لیست آهنگ‌ها
+            const tracksList = document.getElementById('admin-tracks-list');
+            tracksList.innerHTML = state.tracks.map(t => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${t.cover}" class="w-9 h-9 rounded-lg object-cover">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${t.title}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${t.artist}</div>
+                        </div>
+                    </div>
+                    <button onclick="deleteTrack('${t.id}')" class="p-1.5 text-red-400 hover:bg-red-500/20 rounded-lg">
+                        <i class="ph ph-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // لیست کاربران
+            const usersList = document.getElementById('admin-users-list');
+            usersList.innerHTML = users.length === 0
+                ? `<p class="text-xs text-slate-500 py-4 text-center">هنوز هیچ کاربری در سیستم ثبت‌نام نکرده است.</p>`
+                : users.map(u => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5">
+                        <div>
+                            <div class="text-xs font-bold text-white">${escapeHTML(u.name)}</div>
+                            <div class="text-[10px] text-slate-400">${escapeHTML(u.username)} • ${escapeHTML(u.email)}</div>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full ${u.paymentStatus === 'paid' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'}">
+                            ${u.paymentStatus === 'paid' ? `پرداخت‌شده${u.paymentMethod ? ` • ${u.paymentMethod}` : ''}${u.cardLast4 ? ` •••• ${u.cardLast4}` : ''}` : 'پرداخت‌نشده'}
+                        </span>
+                    </div>
+                `).join('');
+        }
+
+        async function handleAdminUploadTrack(e) {
+            e.preventDefault();
+            const title = document.getElementById('track-title').value.trim();
+            const artist = document.getElementById('track-artist').value.trim();
+            const album = document.getElementById('track-album').value.trim() || 'تک‌آهنگ';
+            const coverInput = document.getElementById('track-cover').value.trim();
+            const lyricsRaw = document.getElementById('track-lyrics').value.trim();
+            const fileInput = document.getElementById('track-audio-file');
+
+            const cover = coverInput || `https://placehold.co/400x400/2e1065/ffffff?text=${encodeURIComponent(title)}`;
+            const lyrics = lyricsRaw ? lyricsRaw.split('\n').filter(l => l.trim() !== '') : ['متن این قطعه توسط مدیر ثبت نشده است'];
+            let markers;
+            try {
+                markers = parseTrackMarkers(document.getElementById('track-markers').value);
+            } catch (error) {
+                showToast(error.message, 'error');
+                return;
+            }
+
+            const newTrack = {
+                title,
+                artist,
+                album,
+                cover,
+                duration: 45,
+                genre: document.getElementById('track-genre').value.trim(),
+                tempo: Number(document.getElementById('track-tempo').value),
+                energy: Number(document.getElementById('track-energy').value),
+                darkness: Number(document.getElementById('track-darkness').value),
+                bitrate: document.getElementById('track-bitrate').value ? Number(document.getElementById('track-bitrate').value) : null,
+                sampleRate: document.getElementById('track-sample-rate').value ? Number(document.getElementById('track-sample-rate').value) : null,
+                instrumental: document.getElementById('track-instrumental').checked,
+                independent: document.getElementById('track-independent').checked,
+                markers,
+                synthFreqs: [261.63, 329.63, 392.00, 523.25],
+                lyrics
+            };
+
+            try {
+                const savedTrack = await apiRequest('/tracks', {
+                    method: 'POST',
+                    body: JSON.stringify(newTrack)
+                });
+                if (fileInput.files?.[0]) {
+                    try {
+                        await apiRequest(`/tracks/${encodeURIComponent(savedTrack.id)}/audio`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': fileInput.files[0].type
+                                    || (fileInput.files[0].name.toLowerCase().endsWith('.flac') ? 'audio/flac' : 'audio/mpeg')
+                            },
+                            body: fileInput.files[0]
+                        });
+                    } catch (error) {
+                        await apiRequest(`/tracks/${encodeURIComponent(savedTrack.id)}`, { method: 'DELETE' });
+                        throw error;
+                    }
+                }
+                await refreshDatabaseState(false);
+            } catch (error) {
+                showToast(`انتشار آهنگ ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+
+            e.target.reset();
+            renderAllViews();
+            showToast(`قطعه «${title}» با موفقیت منتشر شد.`, 'success');
+        }
+
+        function parseTrackMarkers(rawValue) {
+            return rawValue.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+                const separator = line.indexOf('|');
+                if (separator < 1) throw new Error('هر نشانگر باید به شکل ثانیه|برچسب نوشته شود.');
+                const rawTimestamp = line.slice(0, separator).trim();
+                const label = line.slice(separator + 1).trim();
+                let timestamp;
+                if (rawTimestamp.includes(':')) {
+                    const parts = rawTimestamp.split(':').map(Number);
+                    if (parts.length !== 2 || parts[1] >= 60) throw new Error('زمان را به شکل ثانیه یا دقیقه:ثانیه وارد کنید.');
+                    const [minutes, seconds] = parts;
+                    timestamp = minutes * 60 + seconds;
+                } else {
+                    timestamp = Number(rawTimestamp);
+                }
+                if (!Number.isFinite(timestamp) || timestamp < 0 || !label || timestamp > 86400) {
+                    throw new Error('زمان نشانگر یا برچسب آن معتبر نیست.');
+                }
+                return { timestamp, label };
+            });
+        }
+
+        async function handleAdminUploadAd(e) {
+            e.preventDefault();
+            const title = document.getElementById('ad-title').value.trim();
+            const sponsor = document.getElementById('ad-sponsor').value.trim();
+            const fileInput = document.getElementById('ad-audio-file');
+
+            let savedAd;
+            try {
+                savedAd = await apiRequest('/ads', {
+                    method: 'POST',
+                    body: JSON.stringify({ title, sponsor, duration: 10 })
+                });
+                if (fileInput.files?.[0]) {
+                    try {
+                        await apiRequest(`/ads/${encodeURIComponent(savedAd.id)}/audio`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': fileInput.files[0].type || 'audio/mpeg' },
+                            body: fileInput.files[0]
+                        });
+                    } catch (error) {
+                        await apiRequest(`/ads/${encodeURIComponent(savedAd.id)}`, { method: 'DELETE' });
+                        throw error;
+                    }
+                }
+                await refreshDatabaseState(false);
+            } catch (error) {
+                showToast(`ثبت آگهی ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+
+            e.target.reset();
+            renderAdminPanel();
+            showToast(`آگهی «${title}» به چرخه تبلیغات اضافه شد.`, 'success');
+        }
+
+        async function updateAdFrequency(val) {
+            const num = Math.max(1, parseInt(val, 10) || 2);
+            try {
+                await apiRequest('/settings/ad-frequency', {
+                    method: 'PUT',
+                    body: JSON.stringify({ value: num })
+                });
+                state.adFrequency = num;
+            } catch (error) {
+                showToast(`ذخیره تنظیمات ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+            showToast(`پخش آگهی رندوم پس از هر ${num} آهنگ تنظیم شد.`, 'info');
+        }
+
+        async function deleteTrack(id) {
+            try {
+                await apiRequest(`/tracks/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                await refreshDatabaseState(false);
+            } catch (error) {
+                showToast(`حذف آهنگ ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+            renderAllViews();
+            showToast('آهنگ حذف شد.', 'info');
+        }
+
+        async function deleteAd(id) {
+            try {
+                await apiRequest(`/ads/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                await refreshDatabaseState(false);
+            } catch (error) {
+                showToast(`حذف آگهی ناموفق بود: ${error.message}`, 'error');
+                return;
+            }
+            renderAdminPanel();
+            showToast('آگهی حذف شد.', 'info');
+        }
+
+        // =====================================================================
+        // موتور پخش پیشرفته (Audio Engine + Crossfade + Gapless + Ads + Lyrics)
+        // =====================================================================
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSynthNote(freq, durationSec, volumeLevel, isAd = false) {
+            try {
+                ensureAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = isAd ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                const effectiveVol = (state.isMuted ? 0 : volumeLevel) * 0.18;
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(Math.max(0.001, effectiveVol), audioCtx.currentTime + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + durationSec + 0.05);
+            } catch (e) {}
+        }
+
+        function playAllTracks() {
+            if (state.tracks.length === 0) return;
+            state.queue = [...state.tracks];
+            startTrackPlayback(state.queue[0]);
+        }
+
+        function playTrackById(id) {
+            const track = state.tracks.find(t => t.id === id);
+            if (!track) return;
+
+            if (state.currentTrack?.id === id && !state.isAdPlaying) {
+                togglePlayPause();
+                return;
+            }
+
+            if (!state.queue.some(t => t.id === id)) {
+                state.queue = [...state.tracks];
+            }
+            startTrackPlayback(track);
+        }
+
+        function addToQueue(trackId) {
+            const track = state.tracks.find(t => t.id === trackId);
+            if (!track) return;
+            if (state.sharedQueueToken) {
+                apiRequest(`/shared-queues/${encodeURIComponent(state.sharedQueueToken)}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ trackId })
+                }).then(result => {
+                    state.queue = result.tracks;
+                    updateQueueUI();
+                    showToast(`«${track.title}» به صف مشترک اضافه شد.`, 'success');
+                }).catch(error => showToast(`افزودن به صف مشترک ناموفق بود: ${error.message}`, 'error'));
+                return;
+            }
+            state.queue.push(track);
+            if (!state.crossfadeTrack && state.currentTrack?.audioUrl) prepareNextAudio();
+            updateQueueUI();
+            showToast(`«${track.title}» به صف پخش اضافه شد.`, 'success');
+        }
+
+        async function createCollaborativeQueue() {
+            if (!state.currentUser) {
+                showLoginPrompt('برای ساخت صف مشترک وارد شوید.');
+                return;
+            }
+            const trackIds = state.queue.map(track => track.id);
+            if (!trackIds.length) {
+                showToast('ابتدا چند آهنگ به صف اضافه کنید.', 'info');
+                return;
+            }
+            try {
+                const result = await apiRequest('/queues/share', {
+                    method: 'POST',
+                    body: JSON.stringify({ trackIds })
+                });
+                state.sharedQueueToken = result.queueId;
+                await copyText(result.shareUrl);
+                showToast('پیوند صف مشترک کپی شد؛ دیگران می‌توانند آهنگ اضافه کنند.', 'success');
+            } catch (error) {
+                showToast(`ساخت صف مشترک ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadSharedQueue(token) {
+            try {
+                const result = await apiRequest(`/shared-queues/${encodeURIComponent(token)}`);
+                state.sharedQueueToken = result.queueId;
+                state.tracks = [...state.tracks.filter(track => !result.tracks.some(shared => shared.id === track.id)), ...result.tracks];
+                state.queue = result.tracks;
+                if (!state.crossfadeStarted && state.currentTrack?.audioUrl) prepareNextAudio();
+                updateQueueUI();
+            } catch (error) {
+                showToast(`بارگذاری صف مشترک ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        function clearQueue() {
+            if (state.sharedQueueToken) {
+                showToast('صف مشترک از طریق پیوند آن قابل ویرایش است.', 'info');
+                return;
+            }
+            state.queue = state.currentTrack ? [state.currentTrack] : [];
+            if (state.crossfadeTrack) {
+                transitionAudio.pause();
+                htmlAudio.volume = state.isMuted ? 0 : state.volume;
+                state.crossfadeStarted = false;
+                prepareNextAudio();
+            } else if (state.currentTrack?.audioUrl) {
+                prepareNextAudio();
+            }
+            updateQueueUI();
+        }
+
+        function nextQueuedTrack() {
+            if (!state.queue.length || state.repeatMode === 'one') return null;
+            if (state.ads.length > 0 && state.songsPlayedSinceLastAd >= state.adFrequency) return null;
+            if (state.shuffle) {
+                const candidates = state.queue.filter(item => item.id !== state.currentTrack?.id);
+                return candidates[Math.floor(Math.random() * candidates.length)] || null;
+            }
+            const index = state.queue.findIndex(item => item.id === state.currentTrack?.id);
+            if (index >= 0 && index + 1 < state.queue.length) return state.queue[index + 1];
+            return state.repeatMode === 'all' ? state.queue[0] : null;
+        }
+
+        function prepareNextAudio() {
+            state.crossfadeTrack = null;
+            state.crossfadeStarted = false;
+            transitionAudio.pause();
+            transitionAudio.removeAttribute('src');
+            transitionAudio.load();
+            if (!state.currentUser || !state.currentTrack?.audioUrl || (!state.gapless && state.crossfadeSeconds === 0)) return;
+            const next = nextQueuedTrack();
+            if (!next?.audioUrl || next.id === state.currentTrack.id) return;
+            transitionAudio.src = next.audioUrl;
+            transitionAudio.playbackRate = state.playbackSpeed;
+            state.crossfadeTrack = next;
+            transitionAudio.load();
+        }
+
+        function startTrackPlayback(track, isAd = false, alreadyLoaded = false) {
+            if (!alreadyLoaded) {
+                stopAudioEngine();
+            } else {
+                if (playbackTimer) clearInterval(playbackTimer);
+                transitionAudio.pause();
+                transitionAudio.removeAttribute('src');
+                transitionAudio.load();
+            }
+
+            state.currentTrack = track;
+            state.isAdPlaying = isAd;
+            state.currentTime = alreadyLoaded && Number.isFinite(htmlAudio.currentTime) ? htmlAudio.currentTime : 0;
+            state.duration = alreadyLoaded && Number.isFinite(htmlAudio.duration) && htmlAudio.duration
+                ? Math.floor(htmlAudio.duration)
+                : (track.duration || 40);
+            state.isPlaying = true;
+            state.crossfadeTriggered = false;
+            state.crossfadeTrack = null;
+            state.crossfadeStarted = false;
+            state.timelineComments = [];
+
+            // اگر آگهی نیست، شمارنده آهنگ‌های پخش شده را افزایش بده
+            if (!isAd) {
+                state.songsPlayedSinceLastAd++;
+                if (state.currentUser?.role === 'user') {
+                    apiRequest('/listening-events', {
+                        method: 'POST',
+                        body: JSON.stringify({ trackId: track.id })
+                    }).then(() => {
+                        if (!document.getElementById('view-library').classList.contains('hidden')) loadListeningStats();
+                    }).catch(error => console.error('Could not record listening event:', error));
+                }
+            }
+
+            updatePlayerUI();
+            renderSeekMarkers();
+            renderHomeView();
+            updateQueueUI();
+            renderLyricsContent();
+
+            // شروع پخش واقعی (اگر فایل صوتی آپلود شده باشد) یا سینتی‌سایزر ملودیک
+            if (track.audioUrl) {
+                if (!alreadyLoaded) htmlAudio.src = track.audioUrl;
+                htmlAudio.playbackRate = state.playbackSpeed;
+                htmlAudio.volume = state.isMuted ? 0 : state.volume;
+                htmlAudio.onloadedmetadata = () => {
+                    if (state.currentTrack?.id === track.id && htmlAudio.duration && !isNaN(htmlAudio.duration)) {
+                        state.duration = Math.floor(htmlAudio.duration);
+                        renderSeekMarkers();
+                    }
+                };
+                htmlAudio.play().catch(error => {
+                    if (state.currentTrack?.id !== track.id) return;
+                    state.isPlaying = false;
+                    updatePlayerUI();
+                    showToast(error.name === 'NotSupportedError'
+                        ? 'این مرورگر قالب صوتی را پخش نمی‌کند؛ FLAC ممکن است به پشتیبانی مرورگر نیاز داشته باشد.'
+                        : `پخش آهنگ ناموفق بود: ${error.message}`, 'warning');
+                });
+                prepareNextAudio();
+            }
+
+            // تایمر دقیق پیشرفت و تولید ملودی
+            synthStep = 0;
+            const intervalMs = playbackIntervalMs;
+            playbackTimer = setInterval(() => {
+                if (!state.isPlaying) return;
+
+                const stepDelta = (intervalMs / 1000) * state.playbackSpeed;
+                state.currentTime = track.audioUrl && Number.isFinite(htmlAudio.currentTime)
+                    ? htmlAudio.currentTime
+                    : state.currentTime + stepDelta;
+
+                if (!state.currentUser && !isAd && state.currentTime >= GUEST_PREVIEW_SECONDS) {
+                    state.currentTime = GUEST_PREVIEW_SECONDS;
+                    state.isPlaying = false;
+                    htmlAudio.pause();
+                    transitionAudio.pause();
+                    state.crossfadeTrack = null;
+                    state.crossfadeStarted = false;
+                    updateSeekUI();
+                    updatePlayerUI();
+                    showLoginPrompt('پیش‌نمایش ۲۰ ثانیه‌ای تمام شد. برای پخش کامل وارد شوید یا حساب بسازید.');
+                    return;
+                }
+
+                // تولید صدای ملودیک با Web Audio API در صورت نبود فایل خارجی
+                if (!track.audioUrl && Math.floor(state.currentTime * 2) > synthStep) {
+                    synthStep = Math.floor(state.currentTime * 2);
+                    const freqs = isAd ? [440, 554.37, 659.25, 880] : (track.synthFreqs || [261.63, 329.63, 392.00]);
+                    const note = freqs[synthStep % freqs.length];
+
+                    // محاسبه محو شدن صدا در حالت Crossfade
+                    let fadeMultiplier = 1;
+                    const remaining = state.duration - state.currentTime;
+                    if (!isAd && state.crossfadeSeconds > 0 && remaining <= state.crossfadeSeconds) {
+                        fadeMultiplier = Math.max(0.1, remaining / state.crossfadeSeconds);
+                    }
+                    playSynthNote(note, 0.45 / state.playbackSpeed, state.volume * fadeMultiplier, isAd);
+                }
+
+                const remainingTime = state.duration - state.currentTime;
+                if (track.audioUrl && state.crossfadeTrack && state.crossfadeSeconds > 0
+                    && remainingTime <= state.crossfadeSeconds) {
+                    if (!state.crossfadeStarted) {
+                        state.crossfadeStarted = true;
+                        state.crossfadeTriggered = true;
+                        transitionAudio.volume = 0;
+                        transitionAudio.play().catch(error => {
+                            if (state.crossfadeTrack?.id === track.id) {
+                                state.crossfadeTrack = null;
+                                state.crossfadeStarted = false;
+                                console.warn('Could not start crossfade:', error);
+                            }
+                        });
+                    }
+                    const fadeLength = Math.min(state.crossfadeSeconds, state.duration);
+                    const fadeStart = state.duration - fadeLength;
+                    const progress = Math.max(0, Math.min(1, (state.currentTime - fadeStart) / fadeLength));
+                    const baseVolume = state.isMuted ? 0 : state.volume;
+                    htmlAudio.volume = baseVolume * (1 - progress);
+                    transitionAudio.volume = baseVolume * progress;
+                }
+
+                // پایان قطعه
+                if (state.currentTime >= state.duration) {
+                    handleTrackEnded();
+                } else {
+                    updateSeekUI();
+                    updateActiveLyricLine();
+                }
+            }, intervalMs);
+        }
+
+        function handleTrackEnded() {
+            if (!state.isAdPlaying && state.crossfadeTrack && (state.gapless || state.crossfadeStarted)) {
+                const nextTrack = state.crossfadeTrack;
+                const previousAudio = htmlAudio;
+                htmlAudio = transitionAudio;
+                transitionAudio = previousAudio;
+                startTrackPlayback(nextTrack, false, true);
+                return;
+            }
+            stopAudioEngine();
+
+            // اگر آگهی تمام شد، به آهنگ بعدی برو
+            if (state.isAdPlaying) {
+                state.isAdPlaying = false;
+                state.songsPlayedSinceLastAd = 0;
+                proceedToNextSong(false);
+                return;
+            }
+
+            // بررسی حالت Repeat One
+            if (state.repeatMode === 'one') {
+                startTrackPlayback(state.currentTrack, false);
+                return;
+            }
+
+            // بررسی شرط پخش رندوم آگهی بین آهنگ‌ها
+            if (state.ads.length > 0 && state.songsPlayedSinceLastAd >= state.adFrequency) {
+                const randomAd = state.ads[Math.floor(Math.random() * state.ads.length)];
+                showToast(`پخش آگهی تبلیغاتی: ${randomAd.title}`, 'warning');
+                startTrackPlayback(randomAd, true);
+                return;
+            }
+
+            // اعمال مکث کوتاه در صورت غیرفعال بودن Gapless Playback
+            if (!state.gapless) {
+                setTimeout(() => proceedToNextSong(false), 800);
+            } else {
+                proceedToNextSong(false);
+            }
+        }
+
+        function proceedToNextSong(manualClick = false) {
+            if (state.isAdPlaying && manualClick) {
+                showToast('در زمان پخش آگهی امکان رد کردن قطعه وجود ندارد.', 'warning');
+                return;
+            }
+
+            if (state.queue.length === 0) return;
+
+            if (state.shuffle) {
+                const candidates = state.queue.filter(t => t.id !== state.currentTrack?.id);
+                const next = candidates.length > 0
+                    ? candidates[Math.floor(Math.random() * candidates.length)]
+                    : state.queue[0];
+                startTrackPlayback(next, false);
+                return;
+            }
+
+            const idx = state.queue.findIndex(t => t.id === state.currentTrack?.id);
+            if (idx > -1 && idx + 1 < state.queue.length) {
+                startTrackPlayback(state.queue[idx + 1], false);
+            } else if (state.repeatMode === 'all' || manualClick) {
+                startTrackPlayback(state.queue[0], false);
+            } else {
+                state.isPlaying = false;
+                updatePlayerUI();
+            }
+        }
+
+        function nextTrack(manual = true) {
+            proceedToNextSong(manual);
+        }
+
+        function prevTrack() {
+            if (state.isAdPlaying) {
+                showToast('در زمان پخش آگهی امکان بازگشت وجود ندارد.', 'warning');
+                return;
+            }
+            if (state.currentTime > 4) {
+                state.currentTime = 0;
+                if (state.currentTrack?.audioUrl) htmlAudio.currentTime = 0;
+                if (state.currentTrack?.audioUrl) prepareNextAudio();
+                updateSeekUI();
+                return;
+            }
+            const idx = state.queue.findIndex(t => t.id === state.currentTrack?.id);
+            const prevIdx = idx > 0 ? idx - 1 : state.queue.length - 1;
+            if (state.queue[prevIdx]) {
+                startTrackPlayback(state.queue[prevIdx], false);
+            }
+        }
+
+        function togglePlayPause() {
+            if (!state.currentTrack) {
+                playAllTracks();
+                return;
+            }
+            if (!state.currentUser && state.currentTime >= GUEST_PREVIEW_SECONDS) {
+                showLoginPrompt('برای ادامه پخش کامل وارد شوید یا حساب بسازید.');
+                return;
+            }
+            state.isPlaying = !state.isPlaying;
+            if (state.currentTrack.audioUrl) {
+                if (state.isPlaying) {
+                    htmlAudio.play();
+                    if (state.crossfadeStarted) transitionAudio.play();
+                } else {
+                    htmlAudio.pause();
+                    transitionAudio.pause();
+                }
+            }
+            updatePlayerUI();
+            renderHomeView();
+        }
+
+        function stopAudioEngine() {
+            if (playbackTimer) clearInterval(playbackTimer);
+            htmlAudio.pause();
+            transitionAudio.pause();
+            state.crossfadeTrack = null;
+            state.crossfadeStarted = false;
+        }
+
+        // =====================================================================
+        // کنترل‌های Seek Bar, Volume, Shuffle, Repeat, Speed, Crossfade, Gapless
+        // =====================================================================
+        function handleSeekInput(val) {
+            if (state.isAdPlaying) return;
+            state.isSeeking = true;
+            const targetSec = (val / 100) * state.duration;
+            document.getElementById('time-current').textContent = formatTime(targetSec);
+        }
+
+        function handleSeekCommit(val) {
+            if (state.isAdPlaying) {
+                showToast('نوار زمان در هنگام پخش آگهی قفل است.', 'warning');
+                state.isSeeking = false;
+                return;
+            }
+            state.isSeeking = false;
+            let targetSec = (val / 100) * state.duration;
+            if (!state.currentUser && targetSec >= GUEST_PREVIEW_SECONDS) {
+                targetSec = GUEST_PREVIEW_SECONDS;
+                state.isPlaying = false;
+                htmlAudio.pause();
+                showLoginPrompt('پیش‌نمایش مهمان تا ۲۰ ثانیه است. برای پخش کامل وارد شوید.');
+                updatePlayerUI();
+            }
+            state.currentTime = targetSec;
+            if (state.currentTrack?.audioUrl) {
+                htmlAudio.currentTime = targetSec;
+                if (state.crossfadeStarted) prepareNextAudio();
+            }
+            updateSeekUI();
+            updateActiveLyricLine();
+        }
+
+        function setVolume(val) {
+            state.volume = parseFloat(val);
+            state.isMuted = state.volume === 0;
+            htmlAudio.volume = state.volume;
+            transitionAudio.volume = state.volume;
+            document.getElementById('volume-slider').value = state.volume;
+            document.getElementById('mobile-vol-label').textContent = `${Math.round(state.volume * 100)}%`;
+            updateVolumeIcon();
+        }
+
+        function toggleMute() {
+            state.isMuted = !state.isMuted;
+            htmlAudio.volume = state.isMuted ? 0 : state.volume;
+            transitionAudio.volume = state.isMuted ? 0 : state.volume;
+            updateVolumeIcon();
+        }
+
+        function updateVolumeIcon() {
+            const icon = document.getElementById('volume-icon');
+            if (state.isMuted || state.volume === 0) {
+                icon.className = 'ph ph-speaker-slash text-lg text-red-400';
+            } else if (state.volume < 0.5) {
+                icon.className = 'ph ph-speaker-low text-lg';
+            } else {
+                icon.className = 'ph ph-speaker-high text-lg';
+            }
+        }
+
+        function toggleShuffle() {
+            state.shuffle = !state.shuffle;
+            const btn = document.getElementById('btn-shuffle');
+            btn.classList.toggle('text-khonya-accent', state.shuffle);
+            btn.classList.toggle('text-slate-400', !state.shuffle);
+            if (state.currentTrack?.audioUrl && !state.crossfadeStarted) prepareNextAudio();
+            showToast(state.shuffle ? 'پخش تصادفی (Shuffle) فعال شد' : 'پخش تصادفی غیرفعال شد', 'info');
+        }
+
+        function cycleRepeatMode() {
+            const modes = ['off', 'all', 'one'];
+            const nextIdx = (modes.indexOf(state.repeatMode) + 1) % modes.length;
+            state.repeatMode = modes[nextIdx];
+
+            const btn = document.getElementById('btn-repeat');
+            const badge = document.getElementById('repeat-one-badge');
+
+            btn.classList.toggle('text-khonya-primary', state.repeatMode !== 'off');
+            btn.classList.toggle('text-slate-400', state.repeatMode === 'off');
+            badge.classList.toggle('hidden', state.repeatMode !== 'one');
+
+            const labels = {
+                off: 'تکرار خاموش شد',
+                all: 'تکرار کل صف پخش فعال شد',
+                one: 'تکرار تک‌آهنگ فعال شد'
+            };
+            showToast(labels[state.repeatMode], 'info');
+        }
+
+        function setPlaybackSpeed(speed) {
+            state.playbackSpeed = speed;
+            htmlAudio.playbackRate = speed;
+            transitionAudio.playbackRate = speed;
+            document.getElementById('speed-value-label').textContent = `${speed}x`;
+
+            document.querySelectorAll('.speed-opt').forEach(btn => {
+                const val = parseFloat(btn.textContent);
+                const active = val === speed;
+                btn.classList.toggle('bg-khonya-primary', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('font-bold', active);
+                btn.classList.toggle('text-slate-400', !active);
+            });
+            showToast(`سرعت پخش روی ${speed}x تنظیم شد.`, 'info');
+        }
+
+        function setCrossfadeDuration(sec) {
+            state.crossfadeSeconds = parseInt(sec, 10);
+            document.getElementById('crossfade-value-label').textContent = `${state.crossfadeSeconds} ثانیه`;
+            if (state.currentTrack?.audioUrl && !state.crossfadeStarted) prepareNextAudio();
+        }
+
+        function toggleGaplessPlayback() {
+            state.gapless = !state.gapless;
+            if (state.currentTrack?.audioUrl && !state.crossfadeStarted) prepareNextAudio();
+            const btn = document.getElementById('gapless-toggle-btn');
+            const knob = document.getElementById('gapless-knob');
+            btn.classList.toggle('bg-khonya-primary', state.gapless);
+            btn.classList.toggle('bg-slate-700', !state.gapless);
+            knob.classList.toggle('-translate-x-5', state.gapless);
+            knob.classList.toggle('translate-x-0', !state.gapless);
+            showToast(state.gapless ? 'پخش بدون وقفه (Gapless) فعال شد' : 'پخش بدون وقفه غیرفعال شد', 'info');
+        }
+
+        // =====================================================================
+        // بروزرسانی رابط کاربری پلیر، صف پخش و متن آهنگ (Lyrics)
+        // =====================================================================
+        function updatePlayerUI() {
+            const track = state.currentTrack;
+            if (!track) return;
+
+            document.getElementById('player-title').textContent = track.title;
+            document.getElementById('player-artist').textContent = state.isAdPlaying ? `اسپانسر: ${track.sponsor}` : track.artist;
+            document.getElementById('player-cover').src = state.isAdPlaying
+                ? 'https://placehold.co/200x200/f59e0b/09090e?text=AD'
+                : track.cover;
+
+            // نمایش نشانگر آگهی و قفل کردن کنترل‌ها در زمان تبلیغ
+            document.getElementById('ad-badge').classList.toggle('hidden', !state.isAdPlaying);
+            document.getElementById('seek-bar').disabled = state.isAdPlaying;
+
+            const icon = document.getElementById('play-pause-icon');
+            icon.className = state.isPlaying ? 'ph-fill ph-pause text-xl' : 'ph-fill ph-play text-xl';
+
+            document.getElementById('player-eq-overlay').classList.toggle('hidden', !state.isPlaying);
+            updatePlayerLikeIcon();
+            updateSeekUI();
+        }
+
+        function updateSeekUI() {
+            if (state.isSeeking) return;
+            const percent = state.duration > 0 ? Math.min(100, (state.currentTime / state.duration) * 100) : 0;
+            document.getElementById('seek-bar').value = percent;
+            document.getElementById('time-current').textContent = formatTime(state.currentTime);
+            document.getElementById('time-duration').textContent = formatTime(state.duration);
+        }
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+        }
+
+        function toggleAudioSettingsPopover() {
+            document.getElementById('audio-settings-popover').classList.toggle('hidden');
+        }
+
+        function toggleQueueDrawer() {
+            document.getElementById('queue-drawer').classList.toggle('hidden');
+            updateQueueUI();
+        }
+
+        function updateQueueUI() {
+            const badge = document.getElementById('queue-count-badge');
+            badge.classList.toggle('hidden', state.queue.length <= 1);
+
+            const nowBox = document.getElementById('queue-now-playing');
+            if (state.currentTrack) {
+                nowBox.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                            <img src="${escapeHTML(state.isAdPlaying ? 'https://placehold.co/100x100/f59e0b/000?text=AD' : state.currentTrack.cover)}" class="w-10 h-10 rounded-xl object-cover">
+                        <div>
+                                <div class="font-bold text-white">${escapeHTML(state.currentTrack.title)}</div>
+                                <div class="text-[11px] text-slate-400">${escapeHTML(state.isAdPlaying ? state.currentTrack.sponsor : state.currentTrack.artist)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const nextList = document.getElementById('queue-next-list');
+            const upcoming = state.queue.filter(t => t.id !== state.currentTrack?.id);
+            if (upcoming.length === 0) {
+                nextList.innerHTML = `<p class="text-xs text-slate-500">صف پخش خالی است.</p>`;
+                return;
+            }
+
+            nextList.innerHTML = upcoming.map((t, i) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="startTrackPlayback(state.tracks.find(x=>x.id==='${t.id}'))">
+                        <span class="text-[11px] font-mono text-slate-500">${i + 1}</span>
+                        <img src="${escapeHTML(t.cover)}" class="w-9 h-9 rounded-lg object-cover">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${escapeHTML(t.title)}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${escapeHTML(t.artist)}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromQueue('${t.id}')" class="text-slate-500 hover:text-red-400 p-1">
+                        <i class="ph ph-x"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeFromQueue(id) {
+            state.queue = state.queue.filter(t => t.id !== id);
+            if (state.crossfadeTrack?.id === id) {
+                transitionAudio.pause();
+                htmlAudio.volume = state.isMuted ? 0 : state.volume;
+                state.crossfadeStarted = false;
+                prepareNextAudio();
+            }
+            updateQueueUI();
+        }
+
+        // سیستم متن آهنگ هماهنگ (Synced Lyrics)
+        function toggleLyricsModal() {
+            const modal = document.getElementById('lyrics-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                renderLyricsContent();
+            }
+        }
+
+        function renderLyricsContent() {
+            const track = state.currentTrack;
+            const container = document.getElementById('lyrics-container');
+            document.getElementById('timeline-markers').innerHTML = '';
+            document.getElementById('track-comments-list').innerHTML = '';
+            if (!track) {
+                container.innerHTML = `<p class="text-slate-500">ابتدا یک قطعه موسیقی را پخش کنید.</p>`;
+                return;
+            }
+
+            document.getElementById('lyrics-title').textContent = track.title;
+            document.getElementById('lyrics-artist').textContent = state.isAdPlaying ? track.sponsor : track.artist;
+            document.getElementById('lyrics-cover').src = state.isAdPlaying
+                ? 'https://placehold.co/100x100/f59e0b/000?text=AD'
+                : track.cover;
+
+            const lines = state.isAdPlaying
+                ? ['در حال پخش پیام بازرگانی اسپانسر...', track.title, 'بلافاصله پس از پایان آگهی، موسیقی ادامه می‌یابد.']
+                : (track.lyrics || ['متنی برای این قطعه ثبت نشده است']);
+
+            container.innerHTML = lines.map((line, index) => `
+                <p id="lyric-line-${index}" class="lyric-line text-lg sm:text-2xl font-extrabold leading-relaxed cursor-pointer hover:opacity-80"
+                   onclick="seekToLyricLine(${index}, ${lines.length})">
+                    ${escapeHTML(line)}
+                </p>
+            `).join('');
+            document.getElementById('timeline-markers').innerHTML = (track.markers || []).map(marker => `
+                <button onclick="seekToTimestamp(${Number(marker.timestamp)})" class="px-2.5 py-1 rounded-full bg-khonya-primary/15 text-khonya-accent text-[10px]">
+                    ${escapeHTML(marker.label)} · ${formatTime(marker.timestamp)}
+                </button>
+            `).join('');
+            loadTrackComments(track.id);
+            renderSeekMarkers();
+            updateActiveLyricLine();
+        }
+
+        function renderSeekMarkers() {
+            const container = document.getElementById('seek-markers');
+            if (!container) return;
+            const track = state.currentTrack;
+            if (!track || !state.duration) {
+                container.innerHTML = '';
+                return;
+            }
+            const markers = [
+                ...(track.markers || []).map(marker => ({ timestamp: marker.timestamp, label: marker.label })),
+                ...state.timelineComments.map(comment => ({ timestamp: comment.timestamp, label: comment.body }))
+            ];
+            container.innerHTML = markers
+                .filter(marker => Number.isFinite(Number(marker.timestamp)) && Number(marker.timestamp) >= 0 && Number(marker.timestamp) <= state.duration)
+                .map(marker => `<span title="${escapeHTML(marker.label)}" class="absolute top-0 w-1.5 h-1.5 rounded-full bg-cyan-300 shadow" style="left:${(Number(marker.timestamp) / state.duration) * 100}%"></span>`)
+                .join('');
+        }
+
+        async function loadTrackComments(trackId) {
+            try {
+                const comments = await apiRequest(`/tracks/${encodeURIComponent(trackId)}/comments`);
+                if (state.currentTrack?.id !== trackId) return;
+                state.timelineComments = comments;
+                renderSeekMarkers();
+                const container = document.getElementById('track-comments-list');
+                container.innerHTML = comments.length
+                    ? comments.map(comment => `
+                        <button onclick="seekToTimestamp(${Number(comment.timestamp)})" class="w-full text-right text-slate-300 hover:bg-white/5 rounded-lg px-2 py-1">
+                            <span class="text-khonya-accent">${formatTime(comment.timestamp)} · ${escapeHTML(comment.author)}</span>
+                            <span>${escapeHTML(comment.body)}</span>
+                        </button>
+                    `).join('')
+                    : '<p class="text-slate-500">هنوز دیدگاهی برای این قطعه نیست.</p>';
+            } catch (error) {
+                console.error('Could not load track comments:', error);
+            }
+        }
+
+        async function submitTrackComment(event) {
+            event.preventDefault();
+            if (!state.currentUser) {
+                showLoginPrompt('برای ثبت دیدگاه زمان‌دار وارد شوید.');
+                return;
+            }
+            if (!state.currentTrack || state.isAdPlaying) return;
+            const input = document.getElementById('track-comment-input');
+            const body = input.value.trim();
+            if (!body) return;
+            try {
+                await apiRequest(`/tracks/${encodeURIComponent(state.currentTrack.id)}/comments`, {
+                    method: 'POST',
+                    body: JSON.stringify({ timestamp: state.currentTime, body })
+                });
+                input.value = '';
+                await loadTrackComments(state.currentTrack.id);
+            } catch (error) {
+                showToast(`ثبت دیدگاه ناموفق بود: ${error.message}`, 'error');
+            }
+        }
+
+        function seekToTimestamp(timestamp) {
+            if (!Number.isFinite(timestamp)) return;
+            if (!state.currentUser && timestamp >= GUEST_PREVIEW_SECONDS) {
+                state.currentTime = GUEST_PREVIEW_SECONDS;
+                state.isPlaying = false;
+                htmlAudio.pause();
+                updateSeekUI();
+                updatePlayerUI();
+                showLoginPrompt('برای پخش کامل وارد شوید.');
+                return;
+            }
+            state.currentTime = timestamp;
+            if (state.currentTrack?.audioUrl) htmlAudio.currentTime = timestamp;
+            updateSeekUI();
+            updateActiveLyricLine();
+        }
+
+        function updateActiveLyricLine() {
+            const track = state.currentTrack;
+            if (!track || !track.lyrics || state.duration <= 0) return;
+            const linesCount = state.isAdPlaying ? 3 : track.lyrics.length;
+            const progress = Math.min(0.99, state.currentTime / state.duration);
+            const activeIdx = Math.floor(progress * linesCount);
+
+            for (let i = 0; i < linesCount; i++) {
+                const el = document.getElementById(`lyric-line-${i}`);
+                if (el) {
+                    el.classList.toggle('active', i === activeIdx);
+                    if (i === activeIdx && !document.getElementById('lyrics-modal').classList.contains('hidden')) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+        }
+
+        function seekToLyricLine(index, total) {
+            if (state.isAdPlaying) return;
+            const targetTime = (index / total) * state.duration;
+            if (!state.currentUser && targetTime >= GUEST_PREVIEW_SECONDS) {
+                state.currentTime = GUEST_PREVIEW_SECONDS;
+                state.isPlaying = false;
+                htmlAudio.pause();
+                updateSeekUI();
+                updatePlayerUI();
+                showLoginPrompt('پیش‌نمایش مهمان تا ۲۰ ثانیه است. برای پخش کامل وارد شوید.');
+                return;
+            }
+            state.currentTime = targetTime;
+            if (state.currentTrack?.audioUrl) htmlAudio.currentTime = targetTime;
+            updateSeekUI();
+            updateActiveLyricLine();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل کاربری</title>
+    <link rel="stylesheet" href="userpanel.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>پنل من </h2>
+                <label for="profileImage" class="avatar-label">
+                    <img src="icons8-user-default-64.png" id= "profilePreview" alt="icon-user-default">
+                    </label>
+                    <input type="file" id="profileImage" accept="image/png,image/jpeg,image/webp" hidden>
+            </div>
+            <nav>
+                <button type="button" data-panel="dashboard">داشبورد</button>
+                <button type="button" data-panel="profile">پروفایل من</button>
+                <button type="button" data-panel="settings">تنظیمات</button>
+                <button type="button" data-panel="security">امنیت حساب</button>
+                <button type="button" id="panel-logout">خروج</button>
+            </nav>
+        </aside>
+        <main class="content">
+            <h1 id="panel-title">خوش آمدید</h1>
+            <div class="profile_card" data-section="dashboard">
+                <h2>اطلاعات حساب کاربری</h2>
+                <p id="panel-user-name">نام کاربر : وارد نشده</p>
+                <p id="panel-user-username">نام کاربری : وارد نشده</p>
+                <p id="panel-user-email">ایمیل : وارد نشده</p>
+                <p id="panel-user-status">وضعیت پرداخت : پرداخت‌نشده</p>
+                <p id="panel-payment-method">روش پرداخت :</p>
+                <p id="panel-card-details">کارت :</p>
+            </div>
+            <form class="profile_card" data-section="profile" id="profile-form" hidden>
+                <h2>ویرایش پروفایل</h2>
+                <label>نام کامل <input id="edit-name" maxlength="120" required></label>
+                <label>نام کاربری <input id="edit-username" maxlength="30" required></label>
+                <label>ایمیل <input id="edit-email" type="email" maxlength="254" required></label>
+                <label>درباره من <textarea id="edit-bio" maxlength="500"></textarea></label>
+                <button type="submit">ذخیره تغییرات</button>
+                <p id="profile-result" role="status"></p>
+            </form>
+            <div class="profile_card" data-section="settings" hidden>
+                <h2>تنظیمات حساب</h2>
+                <p>پروفایل و اطلاعات اشتراک این بخش از سرور بارگذاری می‌شوند.</p>
+            </div>
+            <div class="profile_card" data-section="security" hidden>
+                <h2>امنیت و نشست‌های فعال</h2>
+                <div id="panel-sessions"></div>
+                <form id="password-form">
+                    <label>رمز فعلی <input id="current-password" type="password" required></label>
+                    <label>رمز جدید <input id="new-password" type="password" minlength="8" maxlength="200" required></label>
+                    <button type="submit">تغییر رمز و خروج از همه نشست‌ها</button>
+                    <p id="password-result" role="status"></p>
+                </form>
+            </div>
+
+        </main>
+    </div>
+    <script src="userpanel.js"></script>
+</body>
+</html>

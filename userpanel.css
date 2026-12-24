@@ -1,0 +1,84 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #111;
+    color: white;
+    font-family: sans-serif;
+}
+.dashboard{
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar{
+    width: 250px;
+    background: #1c1c1c;
+    padding: 25px;
+}
+.sidebar h2{
+    color: #a855f7;
+    margin-bottom: 40px;
+}
+.sidebar nav{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.sidebar a {
+    color: white;
+    text-decoration:none;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.sidebar a:hover{
+    background:  #a855f7;
+}
+.content{
+    flex: 1;
+    padding: 40px;
+}
+.profile_card{
+    background: #222;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+.profile_card h2{
+    margin-bottom: 25px;
+    color: #a855f7;
+}
+.profile_card p {
+    margin: 15px 0 ;
+}
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.sidebar-header h2 {
+    color: #a855f7;
+    margin-bottom: 0;
+}
+
+.avatar-label {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid #a855f7;
+    flex-shrink: 0;
+}
+
+.avatar-label img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

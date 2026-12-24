@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10101a">
+
+    <title>هنرمندان | خنیا موزیک</title>
+
+    <link rel="stylesheet" href="./Artistspage.css">
+    <script src="./Artistspage.js" defer></script>
+</head>
+
+<body>
+
+    <main class="artists-page">
+
+        <!-- Artists Listing -->
+        <section id="artists-view">
+
+            <header class="page-header">
+                <div>
+                    <span class="eyebrow">KHONYA MUSIC</span>
+                    <h1>هنرمندان</h1>
+                    <p>هنرمند مورد علاقه‌ات رو پیدا کن و آثارش رو کشف کن.</p>
+                </div>
+
+                <div class="header-icon">♫</div>
+            </header>
+
+            <div class="search-wrapper">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    id="artist-search"
+                    placeholder="جست‌وجوی نام هنرمند..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>همه هنرمندان</h2>
+                    <p id="artists-count">در حال بارگذاری...</p>
+                </div>
+            </div>
+
+            <div id="artists-grid" class="artists-grid"></div>
+
+            <div id="empty-message" class="empty-message" hidden>
+                <span>♫</span>
+                <h3>هنرمندی پیدا نشد!</h3>
+                <p>نام دیگری رو برای جست‌وجو امتحان کن.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Artist Detail -->
+        <section id="artist-detail-view" hidden>
+
+            <button class="back-button" id="back-button">
+                <span>→</span>
+                بازگشت به هنرمندان
+            </button>
+
+            <div id="artist-detail-header"></div>
+
+            <div class="detail-section-heading">
+                <div>
+                    <h2>آهنگ‌ها</h2>
+                    <p id="artist-track-count"></p>
+                </div>
+            </div>
+
+            <div id="artist-detail-tracks" class="tracks-list"></div>
+
+        </section>
+
+        <footer class="page-footer">
+            <span>♫</span>
+            KHONYA MUSIC
+        </footer>
+
+    </main>
+
+</body>
+</html>

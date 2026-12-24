@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="peremiom-checkout.css">
+
+    <title>Premium Checkout</title>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>خرید اشتراک پریمیوم</h1>
+
+        <p class="subtitle">
+            پلن مورد نظر خود را انتخاب کنید
+        </p>
+
+        <section class="plans">
+
+            <div class="plan"
+                data-name="یک ماهه"
+                data-price="120000"
+                data-duration="30">
+
+                <h2>اشتراک یک ماهه</h2>
+                <p>120.000 تومان</p>
+
+                <button class="select-btn">
+                    انتخاب اشتراک
+                </button>
+
+            </div>
+
+            <div class="plan"
+                data-name="سه ماهه"
+                data-price="300000"
+                data-duration="90">
+
+                <h2>اشتراک سه ماهه</h2>
+                <p>300.000 تومان</p>
+
+                <button class="select-btn">
+                    انتخاب اشتراک
+                </button>
+
+            </div>
+
+            <div class="plan"
+                data-name="یک ساله"
+                data-price="900000"
+                data-duration="365">
+
+                <h2>اشتراک یک ساله</h2>
+                <p>900.000 تومان</p>
+
+                <button class="select-btn">
+                    انتخاب اشتراک
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="invoice">
+
+            <h2 class="checkout">
+                صورت حساب شما
+            </h2>
+
+            <div class="invoice-row">
+                <span>نوع اشتراک:</span>
+                <span id="plan-name">انتخاب نشده</span>
+            </div>
+
+            <div class="invoice-row">
+                <span>مدت اعتبار:</span>
+                <span id="plan-duration">-</span>
+            </div>
+
+            <div class="invoice-row">
+                <span>مبلغ:</span>
+                <span id="plan-price">0 تومان</span>
+            </div>
+
+            <hr>
+
+            <div class="invoice-row total">
+                <span>مبلغ قابل پرداخت:</span>
+                <span id="total-price">0 تومان</span>
+            </div>
+
+            <button id="pay-btn" disabled>
+                پرداخت و خرید اشتراک
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="peremiom-checkout.js"></script>
+
+</body>
+</html>
