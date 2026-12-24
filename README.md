@@ -2,7 +2,7 @@
 
 ## Run with the SQLite database
 
-The site now uses a built-in Node.js HTTP server and SQLite. Use Node.js 24 or newer; no npm packages are required.
+The site uses a built-in Node.js HTTP server and SQLite. Use Node.js 24 or newer; no npm packages are required.
 
 ```sh
 KHONYA_ADMIN_SECRET='choose-a-private-admin-key' node server.js
